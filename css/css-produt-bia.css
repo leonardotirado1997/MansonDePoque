@@ -138,6 +138,37 @@ ul.nav-list {
   display: block;
   text-align: left;
 }
+/* Container para centralizar o carousel */
+.carousel-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px auto; /* Mais espaço da navbar */
+    padding: 0;
+    width: 100%;
+}
+ 
+/* Estilos do carousel - EXTRA LARGO E MAIS ALTO */
+#carouselExampleSlidesOnly {
+    width: 80% !important; /* Quase toda a largura */
+    max-width: none; /* Remove limite máximo */
+    height: 400px; /* Mais grosso/alto */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+ 
+/* Ajuste das imagens do carousel */
+.carousel-item {
+    height: 100%;
+}
+ 
+.carousel-item img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+}
 
 .dropdown-content a:hover {
   background-color: #643114;
@@ -146,4 +177,76 @@ ul.nav-list {
 .dropdown:hover .dropdown-content {
   display: block;
 }
-.d-flex
+.search-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 20px;
+    margin-top: 0;
+    margin-bottom: 0; /* Remove margem inferior */
+}
+
+.search-container .d-flex {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.search-container .form-control {
+    width: 500px;
+    font-size: 1em; /* Reduzido de 1.1em */
+    padding: 0.4rem 1.2rem; /* Reduzido verticalmente */
+    background-color: white;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 25px;
+    height: 38px; /* Altura fixa menor */
+}
+
+.search-container .form-control::placeholder {
+    color: #666;
+    font-size: 0.9em; /* Reduzido */
+}
+
+
+.search-container .btn-outline-light {
+    padding: 0.4rem 1.5rem; /* Reduzido verticalmente */
+    font-size: 1em; /* Reduzido de 1.1em */
+    background-color: #79472e;
+    color: white;
+    border: 1px solid #79472e;
+    border-radius: 25px;
+    height: 38px; /* Mesma altura do input */
+}
+
+
+.search-container .btn-outline-light:hover {
+    background-color: #643114;
+    border-color: #643114;
+    transform: translateY(-2px);
+}
+
+/* REMOVER TODA A MARGIN ENTRE CAROUSEL E SEARCH */
+.carousel {
+    margin-bottom: 0 !important;
+}
+
+.carousel-item {
+    margin-bottom: 0 !important;
+}
+
+.search-container {
+    margin-top: 0 !important;
+    padding-top: 5px; /* Reduzido ainda mais o padding top */
+}
+
+/* Se necessário, você pode até usar valores negativos */
+.carousel {
+    margin-bottom: -5px !important; /* Puxa o search para cima */
+}
+
+/* Ou se estiver usando uma div container entre eles */
+.container-entre-carousel-search {
+    margin: 0 !important;
+    padding: 0 !important;
+}
