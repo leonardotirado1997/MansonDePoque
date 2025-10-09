@@ -17,7 +17,7 @@
 body {
   margin: 0;
   padding: 0;
-  background: #f4f4f4;
+  background: #fff8ee;
   font-family: "Raleway", sans-serif;
   font-optical-sizing: auto;
   font-weight: weight (100 900);
@@ -95,7 +95,7 @@ ul.nav-list {
 
 .nav-bar a:hover,
 .dropdown:hover .dropbtn {
-   background-color: #643114;
+  background-color: #643114;
   color: #fff;
 }
 
@@ -138,36 +138,39 @@ ul.nav-list {
   display: block;
   text-align: left;
 }
+
 /* Container para centralizar o carousel */
 .carousel-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 50px auto; /* Mais espaço da navbar */
-    padding: 0;
-    width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 50px auto;
+  /* Mais espaço da navbar */
+  padding: 0;
+  width: 100%;
+
 }
- 
+
 /* Estilos do carousel - EXTRA LARGO E MAIS ALTO */
 #carouselExampleSlidesOnly {
-    width: 80% !important; /* Quase toda a largura */
-    max-width: none; /* Remove limite máximo */
-    height: 400px; /* Mais grosso/alto */
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
+  width: 80% !important;
+  max-width: none;
+  height: 470px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-top: 25px;
 }
- 
-/* Ajuste das imagens do carousel */
+
 .carousel-item {
-    height: 100%;
+  height: 100%;
 }
- 
+
 .carousel-item img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover;
-    object-position: center;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: center;
 }
 
 .dropdown-content a:hover {
@@ -177,76 +180,114 @@ ul.nav-list {
 .dropdown:hover .dropdown-content {
   display: block;
 }
+
 .search-container {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    padding: 10px 20px;
-    margin-top: 0;
-    margin-bottom: 0; /* Remove margem inferior */
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 20px;
+  margin-top: 0;
+  margin-bottom: 0;
 }
 
 .search-container .d-flex {
-    display: flex;
-    gap: 8px;
-    align-items: center;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 11px;
 }
 
 .search-container .form-control {
-    width: 500px;
-    font-size: 1em; /* Reduzido de 1.1em */
-    padding: 0.4rem 1.2rem; /* Reduzido verticalmente */
-    background-color: white;
-    color: #333;
-    border: 1px solid #ccc;
-    border-radius: 25px;
-    height: 38px; /* Altura fixa menor */
+  width: 500px;
+  font-size: 1em;
+  padding: 0.4rem 1.2rem;
+  background-color: white;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  height: 38px;
 }
 
 .search-container .form-control::placeholder {
-    color: #666;
-    font-size: 0.9em; /* Reduzido */
+  color: #666;
+  font-size: 0.9em;
 }
 
 
 .search-container .btn-outline-light {
-    padding: 0.4rem 1.5rem; /* Reduzido verticalmente */
-    font-size: 1em; /* Reduzido de 1.1em */
-    background-color: #79472e;
-    color: white;
-    border: 1px solid #79472e;
-    border-radius: 25px;
-    height: 38px; /* Mesma altura do input */
+  padding: 0.4rem 1.5rem;
+  font-size: 1em;
+  background-color: #79472e;
+  color: white;
+  border: 1px solid #79472e;
+  border-radius: 25px;
+  height: 38px;
 }
 
 
 .search-container .btn-outline-light:hover {
-    background-color: #643114;
-    border-color: #643114;
-    transform: translateY(-2px);
+  background-color: #643114;
+  border-color: #643114;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-/* REMOVER TODA A MARGIN ENTRE CAROUSEL E SEARCH */
+
 .carousel {
-    margin-bottom: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 .carousel-item {
-    margin-bottom: 0 !important;
+  margin-bottom: 0 !important;
 }
 
 .search-container {
-    margin-top: 0 !important;
-    padding-top: 5px; /* Reduzido ainda mais o padding top */
+  margin-top: 0 !important;
+  padding-top: 5px;
 }
 
-/* Se necessário, você pode até usar valores negativos */
 .carousel {
-    margin-bottom: -5px !important; /* Puxa o search para cima */
+  margin-bottom: -5px !important;
 }
 
-/* Ou se estiver usando uma div container entre eles */
 .container-entre-carousel-search {
-    margin: 0 !important;
-    padding: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.produtos {
+  display: flex;
+  margin-left: 18% !important;
+  font-size: 2em;
+  margin: 0 0 0 0;
+  color: #996648;
+  font-weight: bold;
+  
+}
+
+.card {
+  width: 18rem;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 1, 0.1);
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-left: 10px!important;
+  
+}
+
+.categorias {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2em;
+  margin: 0 0 20px 0;
+  color: #996648;
+  gap: 10px;
+  padding-bottom: 10px
+
+}
+
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
 }
