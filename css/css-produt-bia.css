@@ -262,7 +262,7 @@ ul.nav-list {
   margin: 0 0 0 0;
   color: #996648;
   font-weight: bold;
-  
+
 }
 
 .card {
@@ -271,8 +271,8 @@ ul.nav-list {
   box-shadow: 0 4px 8px rgba(0, 0, 1, 0.1);
   border-radius: 10px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  margin-left: 10px!important;
-  
+  margin-left: 10px !important;
+
 }
 
 .categorias {
@@ -290,4 +290,167 @@ ul.nav-list {
 .card-img-top {
   height: 200px;
   object-fit: cover;
+}
+
+.footer-custom {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: #ffffff;
+  padding: 3rem 0 1rem;
+  margin-top: 4rem;
+}
+
+.footer-section {
+  margin-bottom: 2rem;
+}
+
+.footer-title {
+  font-family: "Playfair", serif;
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+  color: white;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.footer-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background-color: white;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.footer-links li:hover {
+  transform: translateX(5px);
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-family: "Raleway", sans-serif;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.footer-links a:hover {
+  color: white;
+  text-decoration: none;
+}
+
+.footer-links a::before {
+  content: '›';
+  margin-right: 8px;
+  color: white;
+  font-weight: bold;
+}
+
+.payment-methods h6,
+.footer-section h6 {
+  font-family: "Raleway", sans-serif;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.payment-icon,
+.shipping-icon {
+  width: 50px;
+  height: 35px;
+  background: rgba(255, 255, 255, 0.2);
+  margin-right: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.payment-icon:hover,
+.shipping-icon:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.payment-icon-elo::before,
+.shipping-icon::before {
+  color: white;
+  font-weight: bold;
+}
+
+.payment-icon-master::before,
+.shipping-icon::before {
+  color: white;
+  font-weight: bold;
+}
+
+.payment-icon::before,
+.shipping-icon-dhl::before {
+  color: white;
+  font-weight: bold;
+}
+
+.footer-section .form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  border-radius: 5px;
+  margin-bottom: 1rem;
+}
+
+.footer-section .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-section .form-control:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: white;
+  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+.footer-section .btn-outline-light {
+  border-color: white;
+  color: white;
+  background: transparent;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.footer-section .btn-outline-light:hover {
+  background: white;
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.8);
+  font-family: "Raleway", sans-serif;
+  margin: 0;
+  font-size: 0.9rem;
 }
