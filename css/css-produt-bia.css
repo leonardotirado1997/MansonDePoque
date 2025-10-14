@@ -283,7 +283,8 @@ ul.nav-list {
   margin: 0 0 20px 0;
   color: #996648;
   gap: 10px;
-  padding-bottom: 10px
+  padding-bottom: 10px;
+
 
 }
 
@@ -293,10 +294,11 @@ ul.nav-list {
 }
 
 .footer-custom {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  background: #74482b;
   color: #ffffff;
   padding: 3rem 0 1rem;
   margin-top: 4rem;
+  
 }
 
 .footer-section {
@@ -453,4 +455,10 @@ ul.nav-list {
   font-family: "Raleway", sans-serif;
   margin: 0;
   font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .footer-section {
+    margin-bottom: 1.5rem;
+  }
 }
