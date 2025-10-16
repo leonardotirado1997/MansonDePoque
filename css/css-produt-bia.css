@@ -17,7 +17,7 @@
 body {
   margin: 0;
   padding: 0;
-  background: #fff8ee;
+  background: #f0eeec!important;
   font-family: "Raleway", sans-serif;
   font-optical-sizing: auto;
   font-weight: weight (100 900);
@@ -298,7 +298,7 @@ ul.nav-list {
   color: #ffffff;
   padding: 3rem 0 1rem;
   margin-top: 4rem;
-  
+
 }
 
 .footer-section {
@@ -455,6 +455,20 @@ ul.nav-list {
   font-family: "Raleway", sans-serif;
   margin: 0;
   font-size: 0.9rem;
+}
+
+.btn-primary {
+  background-color: #996648 !important;
+  border-color: #996648 !important;
+}
+
+.btn-primary:hover {
+  background-color: #7a5239 !important;
+  border-color: #7a5239 !important;
+}
+
+.card-body.d-flex.align-items-center {
+  gap: 10px;
 }
 
 @media (max-width: 768px) {
