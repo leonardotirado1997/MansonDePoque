@@ -1,3 +1,17 @@
+<?php
+session_start();
+if (!isset($_SESSION['id'])) {
+  header("Location: login.php");
+  exit();
+}
+require_once 'conexao.php'; // MOVER para depois da verificação de sessão
+
+// TESTE: Verificar se a conexão está funcionando
+if ($conexao->connect_error) {
+  die("Erro de conexão: " . $conexao->connect_error);
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -48,6 +62,14 @@
       <li><a href="#">Sobre nós</a></li>
     </ul>
   </nav>
+  <?php if (isset($_SESSION['message'])): ?>
+    <div class="alert alert-<?= $_SESSION['message_type']; ?> alert-dismissible fade show" role="alert">
+      <?= $_SESSION['message'] ?>
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close">
+      </button>
+    </div>
+    <?php unset($_SESSION['message']); ?>
+  <?php endif; ?>
 
   <div class="container mt-5">
     <div class="card-form p-4 shadow-sm rounded">
@@ -75,7 +97,6 @@
             <input type="text" class="form-control" id="nomeproduto" name="nomeproduto" placeholder="Ex:Boneca de porcelana Katherine's collection" required>
           </div>
         </div>
-
         <div class="row mb-3">
           <label for="tipo" class="col-sm-3 col-form-label">Tipo do Produto</label>
           <div class="col-sm-9">
@@ -102,6 +123,17 @@
   <div class="container" id="tabela-produto">
     <!-- Tabela de produtos -->
     <h3 class="mt-5">Produtos disponivéis</h3>
+    <?php //Verificar se a tabela existe
+    $tableCheck = $conexao->query("SHOW TABLES LIKE 'produtos'");
+    if ($tableCheck->num_rows == 0) {
+      echo "<p>Nenhum produto disponível.</p>";
+    } else {
+      $query = "SELECT id,imagem,Nome_do_produto,tipo,preco FROM produtos";
+      $result = $conexao->query($query);
+       echo "<div class='alert alert-info'>Produtos encontrados: " . $result->num_rows . "</div>";
+        if($result) {
+          if($result->num_rows > 0) {    
+ ?>
           <table class="table table-striped">
             <thead>
               <tr>
@@ -113,8 +145,34 @@
               </tr>
             </thead>
             <tbody>
+                <?php while ($row = $result->fetch_assoc()): ?>
+                <tr>
+                  <td><img src='imagem.php?id=<?= $row['id'] ?>' style='max-width:80px;max-height:80px;'></td>
+                  <td><?php echo htmlspecialchars($row['Nome_do_produto']); ?></td>
+                  <td><?php echo htmlspecialchars($row['tipo']); ?></td>
+                  <td><?php echo "R$ " . number_format($row['preco'], 2, ',', '.'); ?></td>
+                  <td>
+                    <a href="editar_produto.php?id=<?= $row['id']; ?>" class="btn btn-secondary">
+                      <i class="fas fa-edit"></i>
+                    </a>
+                    <a href="excluir_produto.php?id=<?= $row['id']; ?>" class="btn btn-danger">
+                      <i class="fas fa-trash-alt"></i>
+                    </a>
+                  </td>
+                </tr>
+              <?php endwhile; ?>
             </tbody>
           </table>
+              <?php
+        } else {
+          echo "<div class='alert alert-warning'>Nenhum produto cadastrado.</div>";
+        }
+      } else {
+        echo "<div class='alert alert-danger'>Erro na consulta: " . $conexao->error . "</div>";
+      }
+    }
+    $conexao->close();
+    ?>
   </div>
   
   <footer class="footer-custom">
@@ -192,3 +250,20 @@
     crossorigin="anonymous"></script>
 </body>
 </html>
+<?php
+if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] == 0) {
+  $nome_arquivo = basename($_FILES['imagem']['name']);
+  $caminho = 'img/' . $nome_arquivo;
+  move_uploaded_file($_FILES['imagem']['tmp_name'], $caminho);
+} else {
+  $caminho = 'img/Image (41).jpg';
+}
+?>
+
+<?php
+if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] == 0) {
+  $imagem = file_get_contents($_FILES['imagem']['tmp_name']);
+} else {
+  $imagem = file_get_contents('img/Image (41).jpg');
+}
+?>
