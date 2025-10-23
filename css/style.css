@@ -1,0 +1,183 @@
+.playfair-uniquifier {
+    font-family: "Playfair", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings:
+        "wdth" 100;
+}
+
+.raleway-uniquifier {
+    font-family: "Raleway", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f4f4f4;
+    font-family: "Raleway", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    background-image: url('../img/planodefundologincadastro.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.logo {
+    position: relative;
+    height: 170px;
+    width: 100%;
+    background-color: #74482b;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1.marca-name {
+    font-family: "Playfair", serif;
+    font-style: normal;
+    color: #f7eee4;
+    font-size: 5em;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    margin: 0;
+}
+
+.nav-bar {
+    position: relative;
+    width: 100%;
+    background-color: #79472e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+}
+
+/* ATE AQUI FOI O NAVBAR DA BEATRIZ */
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Estilo do formulário */
+.login-form {
+    background: rgba(192, 188, 184, 0.329);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-height: 560px;
+}
+
+.login-form:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilo dos labels */
+.form-label {
+    font-weight: 500;
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 4px rgb(0, 0, 0);
+}
+
+/* Estilo dos campos de entrada */
+.form-control {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    transition: all 0.3s;
+    padding: 10px;
+}
+
+.form-control:focus {
+    border-color: #8b7355;
+    box-shadow: 0 0 0 0.25rem rgba(139, 115, 85, 0.25);
+}
+
+/* Estilo do botão */
+.btn-primary {
+    background: linear-gradient(135deg, #dd933f, #926128);
+    border-color: transparent!important;
+    padding: 12px 20px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.3s;
+    width: 100%;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #c98232, #7a5239);
+    border-color: transparent;
+    transform: translateY(-2px);
+}
+
+
+
+.form-check-input:checked {
+    background-color: #8b7355;
+    border-color: #8b7355;
+}
+
+/* Link de senha esquecida */
+.forgot-password {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.forgot-password a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.cadastro {
+    font-family: "Playfair", serif;
+    font-size: 50px;
+    text-shadow: 2px 2px 4px rgb(0, 0, 0);
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.text-gold {
+    color: #cf9a37;
+}
+
+.bg-brown {
+    background-color: #74482b;
+}
+
+.bg-brown-medium {
+    background-color: #79472e;
+}
+@media (max-width: 768px) {
+    h1.marca-name {
+        font-size: 3em;
+    }
+    
+    .login-form {
+        padding: 20px;
+        min-height: auto;
+    }
+    
+    .cadastro {
+        font-size: 35px;
+    }
+}
