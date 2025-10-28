@@ -109,7 +109,7 @@ h1.marca-name {
 /* Estilo do botão */
 .btn-primary {
     background: linear-gradient(135deg, #dd933f, #926128);
-    border-color: transparent!important;
+    border-color: transparent !important;
     padding: 12px 20px;
     font-weight: 500;
     border-radius: 6px;
@@ -155,6 +155,20 @@ h1.marca-name {
     text-align: center;
     margin-bottom: 30px;
 }
+#link-cadastro {
+    text-align: center;
+    margin-top: 20px;
+}
+#link-cadastro a {
+    color: #ffffff;
+    text-decoration: none;
+
+}
+
+#link-cadastro a:hover {
+    color: #ffffff;
+    /* Ou a cor que você quiser no hover */
+}
 
 .text-gold {
     color: #cf9a37;
@@ -167,16 +181,17 @@ h1.marca-name {
 .bg-brown-medium {
     background-color: #79472e;
 }
+
 @media (max-width: 768px) {
     h1.marca-name {
         font-size: 3em;
     }
-    
+
     .login-form {
         padding: 20px;
         min-height: auto;
     }
-    
+
     .cadastro {
         font-size: 35px;
     }
