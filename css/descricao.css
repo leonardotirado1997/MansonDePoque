@@ -1,9 +1,16 @@
+:root {
+    --primary-color: #A97C4C;
+    --primary-dark: #8C6B40;
+    --primary-light: #C19A6B;
+    --text-dark: #2c3e50;
+    --text-light: #6c757d;
+}
+
 .playfair-uniquifier {
     font-family: "Playfair", serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-    font-variation-settings: "wdth" 100;
 }
 
 .raleway-uniquifier {
@@ -17,20 +24,9 @@ body {
     margin: 0;
     padding: 0;
     background: #f4f4f4;
-    font-family: Arial, sans-serif;
     font-family: "Raleway", sans-serif;
     font-optical-sizing: auto;
-    font-weight: weight (100 900);
-    font-style: normal;
     position: relative;
-}
-
-:root {
-    --primary-color: #A97C4C;
-    --primary-dark: #8C6B40;
-    --primary-light: #C19A6B;
-    --text-dark: #2c3e50;
-    --text-light: #6c757d;
 }
 
 .logo {
@@ -144,6 +140,7 @@ ul.nav-list {
 
 .dropdown-content a:hover {
     background-color: #643114;
+    color: white;
 }
 
 .dropdown:hover .dropdown-content {
@@ -189,40 +186,6 @@ ul.nav-list {
 .search-container .btn-outline-light:hover {
     background-color: #643114;
     border-color: #643114;
-    transform: translateY(-2px);
-}
-
-.form-control {
-    border-radius: 25px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 0.5rem 1rem;
-    font-family: "Raleway", sans-serif;
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
-}
-
-.form-control::placeholder {
-    color: rgba(255, 255, 255, 0.7);
-}
-
-.form-control:focus {
-    border-color: white;
-    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
-    background-color: rgba(255, 255, 255, 0.2);
-    color: white;
-}
-
-.btn-outline-light {
-    border-radius: 25px;
-    border: 1px solid white;
-    color: white;
-    font-weight: 500;
-    transition: all 0.3s ease;
-}
-
-.btn-outline-light:hover {
-    background-color: white;
-    color: var(--primary-color);
     transform: translateY(-2px);
 }
 
@@ -339,7 +302,7 @@ ul.nav-list {
 }
 
 .add-to-cart-btn:hover {
-    background-color: #754127;
+    background-color: #5a321f;
 }
 
 .reviews-section {
@@ -538,24 +501,6 @@ ul.nav-list {
     transform: translateY(-2px);
 }
 
-.payment-icon-elo::before,
-.shipping-icon::before {
-    color: white;
-    font-weight: bold;
-}
-
-.payment-icon-master::before,
-.shipping-icon::before {
-    color: white;
-    font-weight: bold;
-}
-
-.payment-icon::before,
-.shipping-icon-dhl::before {
-    color: white;
-    font-weight: bold;
-}
-
 .footer-section .form-control {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.3);
@@ -621,5 +566,9 @@ ul.nav-list {
     
     .thumbnail-images {
         justify-content: center;
+    }
+    
+    .related-products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     }
 }
