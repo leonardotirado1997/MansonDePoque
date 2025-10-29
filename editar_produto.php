@@ -65,34 +65,33 @@ try {
 </head>
 
 <body>
-    <<div class="logo">
+    <div class="logo">
         <h1 class="marca-name">Maison D'Epoque</h1>
-        </div>
-        <nav class="nav-bar">
-            <ul class="nav-list">
-                <li><a href="index.html">Início</a></li>
-                <li><a href="#">Produtos</a></li>
-                <li class="dropdown">
-                    <button class="dropbtn">Categorias</button>
-                    <div class="dropdown-content">
-                        <a href="#">CD's</a>
-                        <a href="#">Discos</a>
-                        <a href="#">DVD's</a>
-                        <a href="#">Roupas</a>
-                        <a href="#">Outros</a>
-                    </div>
-                </li>
-                <li class="dropdown">
-                    <button class="dropbtn">Seu Perfil</button>
-                    <div class="dropdown-content">
-                        <a href="#">Perfil</a>
-                        <a href="#">Carrinhos de compras</a>
-                        <a href="#">Mensagens</a>
-                    </div>
-                </li>
-                <li><a href="#">Sobre nós</a></li>
-            </ul>
-        </nav>
+    </div>
+    <nav class="nav-bar">
+        <ul class="nav-list">
+            <li><a href="pagina-inicial.html">Início</a></li>
+            <li class="dropdown">
+                <button class="dropbtn">Categorias</button>
+                <div class="dropdown-content">
+                    <a href="categoriacd.html">CD's</a>
+                    <a href="categoriasdisco.html">Discos</a>
+                    <a href="categoriasdvd.html">DVD's</a>
+                    <a href="categoriaroupa.html">Roupas</a>
+                    <a href="categoriaoutros.html">Outros</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <button class="dropbtn">Seu Perfil</button>
+                <div class="dropdown-content">
+                    <a href="#">Perfil</a>
+                    <a href="carrinho-compras.html">Minhas compras</a>
+                    <a href="index.php">Sair</a>
+                </div>
+            </li>
+            <li><a href="sobrenos.html">Sobre nós</a></li>
+        </ul>
+    </nav>
         <div class="card-form container mt-5 p-4 shadow-sm rounded">
             <h2>Editar Produto</h2>
             <form class="row g-3" action="update.php" method="POST" enctype="multipart/form-data">
