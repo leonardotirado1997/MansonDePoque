@@ -13,84 +13,64 @@ function setupNewsletterButton() {
     }
    
     // Função para contato
-    function setupContactButton() {
-        sendContactBtn.addEventListener('click', function() {
-            const name = document.querySelector('.contact-name').value.trim();
-            const email = document.querySelector('.contact-email').value.trim();
-            const message = document.querySelector('.contact-message').value.trim();
-           
-            if (name && email && message) {
-                if (validateEmail(email)) {
-                    showMessage('Mensagem enviada com sucesso! Entraremos em contato em breve.', 'success');
-                   
-                    // Limpar campos
-                    document.querySelector('.contact-name').value = '';
-                    document.querySelector('.contact-email').value = '';
-                    document.querySelector('.contact-message').value = '';
-                } else {
-                    showMessage('Por favor, insira um e-mail válido.', 'error');
-                }
+     const sendContactBtn = document.querySelector('.send-contact');
+    sendContactBtn.addEventListener('click', function() {
+        const name = document.querySelector('.contact-name').value.trim();
+        const email = document.querySelector('.contact-email').value.trim();
+        const message = document.querySelector('.contact-message').value.trim();
+        
+        if (name && email && message) {
+            if (validateEmail(email)) {
+                showMessage('Mensagem enviada com sucesso! Entraremos em contato em breve.', 'success');
+                
+                // Clear fields
+                document.querySelector('.contact-name').value = '';
+                document.querySelector('.contact-email').value = '';
+                document.querySelector('.contact-message').value = '';
             } else {
-                showMessage('Por favor, preencha todos os campos.', 'error');
+                showMessage('Por favor, insira um e-mail válido.', 'error');
             }
-        });
-    }
-   
-    // Função para validar e-mail
+        } else {
+            showMessage('Por favor, preencha todos os campos.', 'error');
+        }
+    });
+    
+    // Newsletter functionality
+    const subscribeBtn = document.querySelector('.subscribe-btn');
+    subscribeBtn.addEventListener('click', function() {
+        showMessage('E-mail copiado para a área de transferência!', 'success');
+    });
+    
+    // Email validation function
     function validateEmail(email) {
         const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return re.test(email);
     }
-   
-    // Função para mostrar mensagens
+    
+    // Message display function
     function showMessage(message, type) {
-        // Remover mensagens anteriores
+        // Remove existing messages
         const existingMessages = document.querySelectorAll('.success-message');
         existingMessages.forEach(msg => msg.remove());
-       
-        // Criar nova mensagem
+        
+        // Create new message
         const messageDiv = document.createElement('div');
         messageDiv.className = `success-message ${type === 'error' ? 'alert alert-danger' : 'alert alert-success'}`;
         messageDiv.textContent = message;
         messageDiv.style.display = 'block';
-       
-        // Adicionar ao DOM
+        
+        // Add to DOM
         document.body.appendChild(messageDiv);
-       
-        // Posicionar a mensagem
+        
+        // Position the message
         messageDiv.style.position = 'fixed';
         messageDiv.style.top = '20px';
         messageDiv.style.right = '20px';
         messageDiv.style.zIndex = '1000';
         messageDiv.style.maxWidth = '300px';
-       
-        // Remover após 5 segundos
-        setTimeout(() => {
-            messageDiv.remove();
-        }, 5000);
-    }
-   
-    // Função para atualizar carrinho
-    function setupUpdateCartButton() {
-        updateCartBtn.addEventListener('click', function() {
-            showMessage('Carrinho atualizado com sucesso!', 'success');
-            updateCartTotal();
-        });
-    }
-   
-    // Inicializar todas as funcionalidades
-    function init() {
-        setupQuantityButtons();
-        setupVoucherButton();
-        setupCheckoutButton();
-        setupNewsletterButton();
-        setupContactButton();
-        setupUpdateCartButton();
-        updateCartTotal();
-       
-        console.log('Carrinho de Compras - Laura inicializado com sucesso!');
-    }
-   
-    // Inicializar o script
-    init();
- 
+        
+    // Remove after 5 seconds
+    setTimeout(() => {
+        messageDiv.remove();
+    }, 5000);
+}

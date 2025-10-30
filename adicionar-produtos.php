@@ -33,8 +33,9 @@ if ($conexao->connect_error) {
     href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet">
 </head>
+
 <body>
-    <div class="logo">
+  <div class="logo">
     <h1 class="marca-name">Maison D'Epoque</h1>
   </div>
   <nav class="nav-bar">
@@ -130,10 +131,10 @@ if ($conexao->connect_error) {
     } else {
       $query = "SELECT id,imagem,Nome_do_produto,tipo,preco FROM produtos";
       $result = $conexao->query($query);
-       echo "<div class='alert alert-info'>Produtos encontrados: " . $result->num_rows . "</div>";
-        if($result) {
-          if($result->num_rows > 0) {    
- ?>
+      echo "<div class='alert alert-info'>Produtos encontrados: " . $result->num_rows . "</div>";
+      if ($result) {
+        if ($result->num_rows > 0) {
+    ?>
           <table class="table table-striped">
             <thead>
               <tr>
@@ -145,7 +146,7 @@ if ($conexao->connect_error) {
               </tr>
             </thead>
             <tbody>
-                <?php while ($row = $result->fetch_assoc()): ?>
+              <?php while ($row = $result->fetch_assoc()): ?>
                 <tr>
                   <td><img src='imagem.php?id=<?= $row['id'] ?>' style='max-width:80px;max-height:80px;'></td>
                   <td><?php echo htmlspecialchars($row['Nome_do_produto']); ?></td>
@@ -163,7 +164,7 @@ if ($conexao->connect_error) {
               <?php endwhile; ?>
             </tbody>
           </table>
-              <?php
+    <?php
         } else {
           echo "<div class='alert alert-warning'>Nenhum produto cadastrado.</div>";
         }
@@ -174,7 +175,7 @@ if ($conexao->connect_error) {
     $conexao->close();
     ?>
   </div>
-  
+
   <footer class="footer-custom">
     <div class="container">
       <div class="row">
@@ -249,6 +250,7 @@ if ($conexao->connect_error) {
     integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
     crossorigin="anonymous"></script>
 </body>
+
 </html>
 <?php
 if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] == 0) {

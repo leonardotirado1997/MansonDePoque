@@ -15,7 +15,7 @@ try {
             }
 
             $hashed_password = password_hash($senha, PASSWORD_DEFAULT);
-            
+
             // CORREÇÃO: Incluir o campo 'nome' no INSERT
             $sql = "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)";
             $stmt = $conn->prepare($sql); // CORREÇÃO: era $conexao, mas é $conn
@@ -46,6 +46,7 @@ try {
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -53,6 +54,7 @@ try {
     <link rel="stylesheet" href="css/style.css">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
     <div class="logo">
         <h1 class="marca-name">Maison D'Epoque</h1>
@@ -61,43 +63,44 @@ try {
     <div class="form-container">
         <!-- CORREÇÃO: Adicionado method="POST" no formulário -->
         <form method="POST" class="login-form row g-3">
-                <form method="POST" class="login-form row g-3">        <?php if (isset($_SESSION['message'])): ?>
-            <div class="alert alert-<?= $_SESSION['message_type']; ?> alert-dismissible fade show" role="alert">
-                <?= $_SESSION['message'] ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-            <?php unset($_SESSION['message']); ?>
-        <?php endif ?>
-            <div class="col-12">
-                <p class="cadastro">Cadastro</p>
-            </div>
-            <div class="col-12">
-                <label for="inputName4" class="form-label">Nome</label>
-                <!-- CORREÇÃO: Adicionado name="nome" -->
-                <input type="text" name="nome" class="form-control" id="inputName4" placeholder="EX: Aghata Nunes" required>
-            </div>
-            <div class="col-12">
-                <label for="inputEmail4" class="form-label">E-mail</label>
-                <!-- CORREÇÃO: Adicionado name="email" -->
-                <input type="email" name="email" class="form-control" id="inputEmail4" placeholder="seu@email.com" required>
-            </div>
-            <div class="col-12">
-                <label for="inputPassword4" class="form-label">Senha</label>
-                <!-- CORREÇÃO: Adicionado name="senha" -->
-                <input type="password" name="senha" class="form-control" id="inputPassword4" placeholder="******" required>
-            </div>
-            <div class="col-12">
-                <label for="inputPassword" class="form-label">Confirmar senha</label>
-                <!-- CORREÇÃO: Adicionado name="confirma_senha" -->
-                <input type="password" name="confirma_senha" class="form-control" id="inputPassword" placeholder="******" required>
-            </div>
-            <div class="col-12">
-                <button type="submit" class="btn btn-primary">Cadastrar</button>
-            </div>
-            <div class="col-12 forgot-password" id="link-cadastro">
-                <a href="login.php">Já tem conta? Faça login</a>
-            </div>
-        </form>
+            <form method="POST" class="login-form row g-3"> <?php if (isset($_SESSION['message'])): ?>
+                    <div class="alert alert-<?= $_SESSION['message_type']; ?> alert-dismissible fade show" role="alert">
+                        <?= $_SESSION['message'] ?>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    <?php unset($_SESSION['message']); ?>
+                <?php endif ?>
+                <div class="col-12">
+                    <p class="cadastro">Cadastro</p>
+                </div>
+                <div class="col-12">
+                    <label for="inputName4" class="form-label">Nome</label>
+                    <!-- CORREÇÃO: Adicionado name="nome" -->
+                    <input type="text" name="nome" class="form-control" id="inputName4" placeholder="EX: Aghata Nunes" required>
+                </div>
+                <div class="col-12">
+                    <label for="inputEmail4" class="form-label">E-mail</label>
+                    <!-- CORREÇÃO: Adicionado name="email" -->
+                    <input type="email" name="email" class="form-control" id="inputEmail4" placeholder="seu@email.com" required>
+                </div>
+                <div class="col-12">
+                    <label for="inputPassword4" class="form-label">Senha</label>
+                    <!-- CORREÇÃO: Adicionado name="senha" -->
+                    <input type="password" name="senha" class="form-control" id="inputPassword4" placeholder="******" required>
+                </div>
+                <div class="col-12">
+                    <label for="inputPassword" class="form-label">Confirmar senha</label>
+                    <!-- CORREÇÃO: Adicionado name="confirma_senha" -->
+                    <input type="password" name="confirma_senha" class="form-control" id="inputPassword" placeholder="******" required>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Cadastrar</button>
+                </div>
+                <div class="col-12 forgot-password" id="link-cadastro">
+                    <a href="login.php">Já tem conta? Faça login</a>
+                </div>
+            </form>
     </div>
 </body>
+
 </html>

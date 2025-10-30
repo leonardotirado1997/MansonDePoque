@@ -11,21 +11,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         try {
             $sql = "SELECT id, nome, senha FROM usuarios WHERE email = ?";
             $stmt = $conn->prepare($sql);
-            
+
             if ($stmt) {
                 $stmt->bind_param("s", $email);
                 $stmt->execute();
                 $result = $stmt->get_result();
-                
+
                 if ($result->num_rows === 1) {
                     $usuario = $result->fetch_assoc();
-                    
+
                     if (password_verify($senha, $usuario['senha'])) {
                         // Login bem-sucedido
                         $_SESSION['usuario_id'] = $usuario['id'];
                         $_SESSION['usuario_nome'] = $usuario['nome'];
                         $_SESSION['logado'] = true;
-                        
+
                         $_SESSION['message'] = 'Login realizado com sucesso!';
                         $_SESSION['message_type'] = 'success';
                         header("Location:pagina-inicial.html"); // Redirecionar para página principal
@@ -73,17 +73,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="logo">
         <h1 class="marca-name">Maison D'Epoque</h1> <!-- letreiro -->
     </div>
-    
+
     <div class="form-container">
 
         <!-- FORMULÁRIO CORRIGIDO com method POST e names -->
-        <form method="POST" class="login-form row g-3">        <?php if (isset($_SESSION['message'])): ?>
-            <div class="alert alert-<?= $_SESSION['message_type']; ?> alert-dismissible fade show" role="alert">
-                <?= $_SESSION['message'] ?>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-            <?php unset($_SESSION['message']); ?>
-        <?php endif ?>
+        <form method="POST" class="login-form row g-3"> <?php if (isset($_SESSION['message'])): ?>
+                <div class="alert alert-<?= $_SESSION['message_type']; ?> alert-dismissible fade show" role="alert">
+                    <?= $_SESSION['message'] ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                <?php unset($_SESSION['message']); ?>
+            <?php endif ?>
             <div class="col-12">
                 <p class="cadastro">Login</p>
             </div>
@@ -98,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="col-12" style="color: #ffffff;">
                 <div class="form-check">
                     <input class="form-check-input" type="checkbox" id="gridCheck">
-                    <label class="form-check-label" for="gridCheck" >
+                    <label class="form-check-label" for="gridCheck">
                         Lembrar de mim
                     </label>
                 </div>
@@ -114,13 +114,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     <script>
         // Timer hide alert message
-        setTimeout(() =>  {
+        setTimeout(() => {
             const alert = document.querySelector('.alert');
             if (alert) {
                 alert.style.display = 'none';
             }
         }, 5000); // Aumentei para 5 segundos para dar tempo de ler
-    </script>   
+    </script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
