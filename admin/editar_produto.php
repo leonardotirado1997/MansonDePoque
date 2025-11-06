@@ -70,26 +70,26 @@ try {
     </div>
     <nav class="nav-bar">
         <ul class="nav-list">
-            <li><a href="pagina-inicial.html">Início</a></li>
+            <li><a href="index.php">Início</a></li>
             <li class="dropdown">
                 <button class="dropbtn">Categorias</button>
                 <div class="dropdown-content">
-                    <a href="categoriacd.html">CD's</a>
-                    <a href="categoriasdisco.html">Discos</a>
-                    <a href="categoriasdvd.html">DVD's</a>
-                    <a href="categoriaroupa.html">Roupas</a>
-                    <a href="categoriaoutros.html">Outros</a>
+                    <a href="categoriacd.php">CD's</a>
+                    <a href="categoriasdisco.php">Discos</a>
+                    <a href="categoriasdvd.php">DVD's</a>
+                    <a href="categoriaroupa.php">Roupas</a>
+                    <a href="categoriaoutros.php">Outros</a>
                 </div>
             </li>
             <li class="dropdown">
                 <button class="dropbtn">Seu Perfil</button>
                 <div class="dropdown-content">
                     <a href="#">Perfil</a>
-                    <a href="carrinho-compras.html">Minhas compras</a>
+                    <a href="carrinho-compras.php">Minhas compras</a>
                     <a href="index.php">Sair</a>
                 </div>
             </li>
-            <li><a href="sobrenos.html">Sobre nós</a></li>
+            <li><a href="sobrenos.php">Sobre nós</a></li>
         </ul>
     </nav>
         <div class="card-form container mt-5 p-4 shadow-sm rounded">

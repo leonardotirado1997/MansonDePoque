@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
+ <!---mudar para bonecas-->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Maison D'epoque- Discos</title>
-  <link rel="stylesheet" href="css\style-pag-ini.css">
+  <title>Maison D'epoque</title>
+  <link rel="stylesheet" href="css\boneca.css">
   <!-- BOOTSTRAP 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -15,54 +15,39 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700;900&display=swap"
-    rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
-
+ 
 <body>
   <div class="logo">
     <h1 class="marca-name">Maison D'Epoque</h1>
   </div>
   <nav class="nav-bar">
     <ul class="nav-list">
-      <li><a href="pagina-inicial.html">Início</a></li>
+      <li><a href="index.php">Início</a></li>
       <li class="dropdown">
         <button class="dropbtn">Categorias</button>
         <div class="dropdown-content">
-          <a href="categoriacd.html">CD's</a>
-          <a href="categoriasdisco.html">Discos</a>
-          <a href="categoriasdvd.html">DVD's</a>
-          <a href="categoriaboneca.html">Bonecas</a>
-          <a href="categoriaoutros.html">Outros</a>
+          <a href="categoriacd.php">CD's</a>
+          <a href="categoriasdisco.php">Discos</a>
+          <a href="categoriasdvd.php">DVD's</a>
+          <a href="categoriaboneca.php">Bonecas</a>
+          <a href="categoriaoutros.php">Outros</a>
         </div>
       </li>
       <li class="dropdown">
         <button class="dropbtn">Seu Perfil</button>
         <div class="dropdown-content">
           <a href="#">Perfil</a>
-          <a href="carrinho-compras.html">Minhas compras</a>
+          <a href="carrinho-compras.php">Minhas compras</a>
           <a href="index.php">Sair</a>
         </div>
       </li>
-      <li><a href="sobrenos.html">Sobre nós</a></li>
+      <li><a href="sobrenos.php">Sobre nós</a></li>
     </ul>
   </nav>
-  <div class="search-container" style="margin-top: -10px;">
-    <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <img src="img\PROMOÇÕES.png" class="d-block w-100" alt="...">
-        </div>
-        <div class="carousel-item">
-          <img src="img\PROMOÇÕES (1).png" class="d-block w-100" alt="...">
-        </div>
-        <div class="carousel-item">
-          <img src="img\PROMOÇÕES (2).png" class="d-block w-100" alt="...">
-        </div>
-      </div>
-    </div>
-  </div>
+ 
+ 
   <div class="search-container">
     <form class="d-flex" role="search">
       <input class="form-control me-12" type="search" placeholder="Pesquisar" aria-label="Search" />
@@ -70,39 +55,21 @@
     </form>
   </div>
   <div class="produtos">
-    <p>Produtos</p>
+    <p> Bonecas</p>
   </div>
   <div class="categorias">
     <div class="card" style="width: 18rem;">
-      <img src="img\descricao1.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca1.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Disco Terry Winter</h5>
-        <p class="card-text">Disco terry Winter com a capa inclusa, guarde um pedaço do passado com você.</p>
-
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$237,55</li>
-
-      </ul>
-      <div class="card-body d-flex align-items-center">
-        <a href="descricao.html" class="btn btn-primary">Ver produto</a>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/binoculo.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Binóculo ópera</h5>
-        <p class="card-text">Binóculo antigo de ópera, Coated Lens Japan. Usado, com marcas do tempo. 11x3cm.
-
+        <h5 class="card-title">Boneca Isadora</h5>
+        <p class="card-text">Encantadora boneca de porcelana com vestido rendado, traços delicados e toque vintage.
         </p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$250,00</li>
+        <li class="list-group-item">R$149</li>
+ 
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -110,16 +77,16 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/cameradigital.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca2.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Câmera digital filmadora</h5>
-        <p class="card-text">Antiga filmadora digital Sony 3CCD, com marcas do tempo. Não funciona. Medidas: 35x11x15cm.
+        <h5 class="card-title">Boneca Beatrice</h5>
+        <p class="card-text">Boneca de porcelana clássica, feita à mão, perfeita para colecionadores e amantes do retrô.
         </p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$310,00</li>
+        <li class="list-group-item">R$139</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -127,16 +94,31 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/Rádio Karaoke Jr.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca3.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title"> Rádio Karaoke Jr</h5>
-        <p class="card-text">Rádio cassete Motoradio Karaoke Jr. anos 90, raro, AM/FM bivolt. Falta microfone e alça.
-          15x27cm6.</p>
+        <h5 class="card-title">Boneca Clarisse</h5>
+        <p class="card-text">Linda boneca de porcelana com expressão serena e detalhes que remetem à elegância antiga.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$125,32</li>
+        <li class="list-group-item">R$159</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img/boneca4.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Boneca Rosalinda</h5>
+        <p class="card-text">Peça rara e charmosa: boneca de porcelana com vestido floral e traços pintados à mão.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$129</li>
+      </ul>
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -146,16 +128,15 @@
   </div>
   <div class="categorias">
     <div class="card" style="width: 18rem;">
-      <img src="img/Máquina fotográfica.jpg" class="card-img-top" alt="...">
+      <img src="img/boneca5.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Máquina fotográfica</h5>
-        <p class="card-text">Câmera Minolta Disc-5 de 1983, japonesa e rara. Bateria vitalícia, não testada, sem
-          garantia.</p>
+        <h5 class="card-title">Boneca Eleanor</h5>
+        <p class="card-text">Graciosa boneca de porcelana em traje vitoriano, ideal para enfeitar estantes ou vitrines.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$195,00</li>
+        <li class="list-group-item">R$179</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -163,17 +144,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/Cantil whisky.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca6.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Cantil whisky</h5>
-        <p class="card-text">03 cantis porta-whisky usados, com marcas do tempo. Couro e inox, tamanhos variados,
-          12x9cm.
-        </p>
+        <h5 class="card-title">Boneca Amélia</h5>
+        <p class="card-text">Boneca de porcelana artesanal, com rosto delicado e vestido de época em tons suaves.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$50,00</li>
+        <li class="list-group-item">R$139</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -181,16 +160,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/celular.jpg" class="card-img-top" alt="...">
+      <img src="img/boneca7.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Celular Motorola</h5>
-        <p class="card-text">Celular Motorola PT-550, primeiro vendido no Brasil nos anos 90. Raro “tijolão”, não
-          funciona, colecionável.</p>
+        <h5 class="card-title">Boneca Helena</h5>
+        <p class="card-text">Antiga boneca de porcelana, expressão doce e vestido detalhado, perfeita para colecionar.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$150,00</li>
+        <li class="list-group-item">R$159</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -198,17 +176,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/cineprojet6or.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca8.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Cine projetor P 400</h5>
-        <p class="card-text">Raro projetor Canon P400 (1968), com caixa e manual. Funcionando, peça rara! Medidas:
-          34x22x25cm.
-        </p>
+        <h5 class="card-title">Boneca Violeta</h5>
+        <p class="card-text">Delicada boneca de porcelana com penteado clássico e roupa de época costurada à mão.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$750,00</li>
+        <li class="list-group-item">R$149</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -218,16 +194,15 @@
   </div>
   <div class="categorias">
     <div class="card" style="width: 18rem;">
-      <img src="img/maquina de costura.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca9.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Máquina costura</h5>
-        <p class="card-text">Máquina de costura Vigorelli antiga, com ferrugem e desgastes. Não funciona, ideal para
-          decoração vintage.</p>
+        <h5 class="card-title">Boneca Cecília</h5>
+        <p class="card-text">Elegante boneca de porcelana com rosto pintado e saia volumosa, puro charme nostálgico.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$182,00</li>
+        <li class="list-group-item">R$169</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -235,16 +210,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/ferro de passar.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca10.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Ferro de passar</h5>
-        <p class="card-text">Antigo ferro de passar a brasa com cabo de madeira. Peça rústica e decorativa, cheia de
-          história.</p>
+        <h5 class="card-title">Boneca Margot</h5>
+        <p class="card-text">Boneca de porcelana com detalhes em renda e cabelo cacheado, um verdadeiro encanto.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$249,00</li>
+        <li class="list-group-item">R$189</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -252,17 +226,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/Gaita de boca.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca11.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Gaita de boca</h5>
-        <p class="card-text">Gaita de boca antiga Blues Band Hohner, internacional. Usada, com marcas do tempo.
-          10x3x3cm.
-        </p>
+        <h5 class="card-title">Boneca Bianca</h5>
+        <p class="card-text">Boneca de porcelana com olhar sereno, ideal para coleções românticas e decorações retrô.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$130,00</li>
+        <li class="list-group-item">R$129</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -270,16 +242,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/telefone.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca12.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Telefone vintage preto</h5>
-        <p class="card-text">Telefone antigo de disco preto, clássico dos anos 50. Peça decorativa rara e charmosa para
-          colecionar.</p>
+        <h5 class="card-title">Boneca Aurora</h5>
+        <p class="card-text">Peça colecionável: boneca de porcelana com laço branco e vestido bordado com detalhes.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R245,00</li>
+        <li class="list-group-item">R$139</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -289,17 +260,15 @@
   </div>
   <div class="categorias">
     <div class="card" style="width: 18rem;">
-      <img src="img/radio.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca13.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Rádio vintage</h5>
-        <p class="card-text">Rádio CD player portátil Daewoo prateado e rosa, estilo retrô dos anos 2000. Lindo para
-          colecionar.</p>
+        <h5 class="card-title">Boneca Dolores</h5>
+        <p class="card-text">Boneca de porcelana vintage com sapatos delicados e penteado em cachos ruivos.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$213,00
-        </li>
+        <li class="list-group-item">R$149</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -307,16 +276,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/cata migalha.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca14.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Cata migalha</h5>
-        <p class="card-text">Antiga cata-migalha em cobre com cabo de madeira. Peça charmosa, com marcas do tempo,
-          decorativa.</p>
+        <h5 class="card-title">Boneca Celeste</h5>
+        <p class="card-text">Boneca de porcelana feita à mão, traços finos e toque de nostalgia em cada detalhe.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$180,00</li>
+        <li class="list-group-item">R$159</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -324,17 +292,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/porta joias.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca15.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Porta jóias Português</h5>
-        <p class="card-text">Antigo porta-joias português em alabastro com pintura floral dos anos 40. Raro, delicado e
-          decorativo.
-        </p>
+        <h5 class="card-title">Boneca Valentina</h5>
+        <p class="card-text">Encanto atemporal: boneca de porcelana vestida com rendas e delicadeza artesanal.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$186,22</li>
+        <li class="list-group-item">R$169</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -342,16 +308,15 @@
       </div>
     </div>
     <div class="card" style="width: 18rem;">
-      <img src="img/castiçal.jpg" class="card-img-top" alt="...">
+      <img src="img\boneca16.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Castiçal vidro azul</h5>
-        <p class="card-text">Antigo castiçal Eberle anos 80, prata, folhas, suporte de vela em vidro azul cobalto,
-          usado.</p>
+        <h5 class="card-title">Boneca Florence</h5>
+        <p class="card-text">Boneca de porcelana antiga, expressão realista e vestido rosa celeste em tecido fino.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$80,00</li>
+        <li class="list-group-item">R$179</li>
       </ul>
-      <div class="card-body d-flex align-items-center">
+   <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
         <a href="#" class="btn btn-outline-secondary">
           <i class="fas fa-shopping-cart"></i>
@@ -359,18 +324,23 @@
       </div>
     </div>
   </div>
+ 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+    crossorigin="anonymous"></script>
 
+ 
   <footer class="footer-custom">
     <div class="container">
       <div class="row">
         <div class="col-md-3 footer-section">
           <h5 class="footer-title playfair-uniquifier">Navegação</h5>
           <ul class="footer-links">
-            <li><a href="pagina-inicial.html">Início</a></li>
-            <li><a href="categoriacd.html">Categorias</a></li>
+            <li><a href="index.php">Início</a></li>
+            <li><a href="categoriacd.php">Categorias</a></li>
             <li><a href="#">Descrição</a></li>
-            <li><a href="#">Carrinho de Compras</a></li>
-            <li><a href="sobrenos.html">Sobre nós</a></li>
+            <li><a href="carrinho-compras.php">Minhas Compras</a></li>
+            <li><a href="sobrenos.php">Sobre nós</a></li>
           </ul>
         </div>
 
@@ -436,3 +406,6 @@
 </body>
 
 </html>
+ 
+ 
+ 

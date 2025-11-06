@@ -13,4 +13,3 @@ if ($conn->connect_error) {
 }
 
 $conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $conn
-?>

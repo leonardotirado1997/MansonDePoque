@@ -1,3 +1,11 @@
+<?php
+session_start();
+if (!isset($_SESSION['usuario'])) {
+    header("Location: carrinho-compras.php");
+    exit();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -28,26 +36,26 @@
     </div>
     <nav class="nav-bar">
         <ul class="nav-list">
-            <li><a href="pagina-inicial.html">Início</a></li>
+            <li><a href="index.php">Início</a></li>
             <li class="dropdown">
                 <button class="dropbtn">Categorias</button>
                 <div class="dropdown-content">
-                    <a href="categoriacd.html">CD's</a>
-                    <a href="categoriasdisco.html">Discos</a>
-                    <a href="categoriasdvd.html">DVD's</a>
-                    <a href="categoriaboneca.html">Bonecas</a>
-                    <a href="categoriaoutros.html">Outros</a>
+                    <a href="categoriacd.php">CD's</a>
+                    <a href="categoriasdisco.php">Discos</a>
+                    <a href="categoriasdvd.php">DVD's</a>
+                    <a href="categoriaboneca.php">Bonecas</a>
+                    <a href="categoriaoutros.php">Outros</a>
                 </div>
             </li>
             <li class="dropdown">
                 <button class="dropbtn">Seu Perfil</button>
                 <div class="dropdown-content">
                     <a href="#">Perfil</a>
-                    <a href="carrinho-compras.html">Minhas compras</a>
+                    <a href="carrinho-compras.php">Minhas compras</a>
                     <a href="index.php">Sair</a>
                 </div>
             </li>
-            <li><a href="sobrenos.html">Sobre nós</a></li>
+            <li><a href="sobrenos.php">Sobre nós</a></li>
         </ul>
     </nav>
     <!-- Main Content -->
@@ -55,7 +63,7 @@
         <div class="row">
             <!-- Cart Items -->
             <div class="col-lg-8">
-                <h2 class="mb-4 playfair-uniquifier">Carrinho de Compras</h2>
+                <h2 class="mb-4 playfair-uniquifier" style="color: #79472e;">Carrinho de Compras</h2>
 
                 <div class="cart-item">
                     <div class="row">
@@ -115,7 +123,7 @@
             <!-- Order Summary -->
             <div class="col-lg-4">
                 <div class="order-summary">
-                    <h3 class="playfair-uniquifier mb-4">Resumo do Pedido</h3>
+                    <h3 class="playfair-uniquifier mb-4" style="color: #79472e;">Resumo do Pedido</h3>
 
                     <div class="voucher-section">
                         <input type="text" class="form-control voucher-input" placeholder="Cupom de desconto">
@@ -162,11 +170,11 @@
                 <div class="col-md-3 footer-section">
                     <h5 class="footer-title playfair-uniquifier">Navegação</h5>
                     <ul class="footer-links">
-                        <li><a href="#">Início</a></li>
-                        <li><a href="#">Categorias</a></li>
-                        <li><a href="#">Seu Perfil</a></li>
+                        <li><a href="index.php">Início</a></li>
+                        <li><a href="categoriacd.php">Categorias</a></li>
                         <li><a href="#">Descrição</a></li>
-                        <li><a href="#">Sobre nós</a></li>
+                        <li><a href="carrinho-compras.php">Minhas Compras</a></li>
+                        <li><a href="sobrenos.php">Sobre nós</a></li>
                     </ul>
                 </div>
 
@@ -177,15 +185,15 @@
                         <div class="d-flex flex-wrap">
                             <div class="payment-icon-elo"><img src="img/elo.png" alt=""
                                     style="width: 30px; ; margin: 10px; margin-left: -1px;"></div>
-                            <div class="payment-icon-maestro"><img src="img/master.png" alt=""
-                                    style="width: 30px; ; margin: 10px;"></div>
+                            <div class="payment-icon-maestro"><img src="img/master.png" alt="" style="width: 30px; ; margin: 10px;">
+                            </div>
                         </div>
                     </div>
 
                     <h6 class="mt-3">Meios de envio</h6>
                     <div class="d-flex flex-wrap">
-                        <div class="shipping-icon-dhl"><img src="img/dhl.png"
-                                style="width: 60px; margin: -1px; margin-top: -10px;" alt=""></div>
+                        <div class="shipping-icon-dhl"><img src="img/dhl.png" style="width: 60px; margin: -1px; margin-top: -10px;"
+                                alt=""></div>
                     </div>
                 </div>
 
@@ -202,7 +210,7 @@
                     <h5 class="footer-title playfair-uniquifier">Contato</h5>
                     <div class="mb-3">
                     </div>
-                    <button class="btn btn-outline-light subscribe-btn">sac@maisondepoque.com.br</button>
+                    <button class="btn btn-outline-light subscribe-btn">sac@maiisondepoque.com.br</button>
 
                     <h5 class="footer-title playfair-uniquifier mt-4">Entre em contato conosco</h5>
                     <div class="mb-3">
@@ -218,13 +226,16 @@
             <div class="footer-bottom">
                 <div class="row">
                     <div class="col-12">
-                        <p>&copy; 2024 MAISON D'EPOQUE. Todos os direitos reservados.</p>
+                        <p>&copy; 2025 MAISON D'EPOQUE. Todos os direitos reservados.</p>
                     </div>
                 </div>
             </div>
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+        crossorigin="anonymous"></script>
     <script src="js/script-carrinho-laura.js"></script>
 </body>
 

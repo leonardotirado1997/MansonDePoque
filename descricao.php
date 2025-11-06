@@ -1,3 +1,16 @@
+<?php
+$servername = "localhost:3306";
+$username = "root";
+$password = "root";
+$dbname = "maison_depoque";
+// Criar conexão
+$conn = new mysqli($servername, $username, $password, $dbname);
+// Verificar conexão
+if ($conn->connect_error) {
+    die("Falha na conexão: " . $conn->connect_error);
+}
+$conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $conn
+?>
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -22,26 +35,26 @@
     </div>
     <nav class="nav-bar">
         <ul class="nav-list">
-            <li><a href="pagina-inicial.html">Início</a></li>
+            <li><a href="index.php">Iní.phpa></li>
             <li class="dropdown">
                 <button class="dropbtn">Categorias</button>
                 <div class="dropdown-content">
-                    <a href="categoriacd.html">CD's</a>
-                    <a href="categoriasdisco.html">Discos</a>
-                    <a href="categoriasdvd.html">DVD's</a>
-                    <a href="categoriaboneca.html">Bonecas</a>
-                    <a href="categoriaoutros.html">Outros</a>
+                    <a href="categoriacd.php>CD's</a>
+                    <a href="categoriasdisco.php>Discos</a>
+                    <a href="categoriasdvd.php>DVD's</a>
+                    <a href="categoriaboneca.php>Bonecas</a>
+                    <a href="categoriaoutros.php>Outros</a>
                 </div>
             </li>
             <li class="dropdown">
                 <button class="dropbtn">Seu Perfil</button>
                 <div class="dropdown-content">
                     <a href="#">Perfil</a>
-                    <a href="carrinho-compras.html">Minhas compras</a>
+                    <a href="carrinho-compras.php">Minhas compras</a>
                     <a href="index.php">Sair</a>
                 </div>
             </li>
-            <li><a href="sobrenos.html">Sobre nós</a></li>
+            <li><a href="sobrenos.php>Sobre nós</a></li>
         </ul>
     </nav>
 
@@ -92,12 +105,13 @@
 
                 <p>Este produto faz parte de nossa coleção vintage especial, cuidadosamente selecionada para verdadeiros
                     apreciadores de música.</p>
-
-                <button class="add-to-cart-btn">
+                <!-- CRIAR BANCO PARA CARRINHO AQUI  -->
+                <button class="add-to-cart-btn" href="carrinho-compras.php>
                     <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
                 </button>
             </div>
         </div>
+        <!-- CRIAR BANCO AQUI PARA CARRINHO -->
 
         <!-- Reviews Section -->
         <div class="reviews-section">
@@ -162,7 +176,7 @@
                         <img src="img/img-categ-disco15.jpg" alt="Disco de Jazz">
                     </div>
                     <div class="related-product-info">
-                        <div class="related-product-title playfair-uniquifier">Coleção Jazz</div>
+                        <div class="related-product-title playfair-uniquifier">Disco de vinil Evanescence</div>
                         <div class="related-product-price">R$ 75,00</div>
                     </div>
                 </div>
@@ -172,7 +186,7 @@
                         <img src="img/img-categ-disco.jpg" alt="Disco Clássico">
                     </div>
                     <div class="related-product-info">
-                        <div class="related-product-title playfair-uniquifier">Música Clássica</div>
+                        <div class="related-product-title playfair-uniquifier">Disco de vinil TV girl</div>
                         <div class="related-product-price">R$ 95,00</div>
                     </div>
                 </div>
@@ -182,18 +196,18 @@
                         <img src="img/img-categ-disco17.jpg" alt="Disco Rock">
                     </div>
                     <div class="related-product-info">
-                        <div class="related-product-title playfair-uniquifier">Rock Anos 70</div>
+                        <div class="related-product-title playfair-uniquifier">Disco de vinil Michael Jackson</div>
                         <div class="related-product-price">R$ 82,00</div>
                     </div>
                 </div>
 
                 <div class="related-product">
                     <div class="related-product-image">
-                        <img src="img/img-categ-disco16.jpg"
-                            alt="Disco Blues">
+                        <img src="img/img-categ-disco16.jpg" alt="Disco Blues">
                     </div>
                     <div class="related-product-info">
-                        <div class="related-product-title playfair-uniquifier">Blues Collection</div>
+                        <div class="related-product-title playfair-uniquifier">Disco de vinil AC<img
+                                src="https://i.imgur.com/uezWJ0k.gif">DC</div>
                         <div class="related-product-price">R$ 78,00</div>
                     </div>
                 </div>
@@ -208,11 +222,11 @@
                 <div class="col-md-3 footer-section">
                     <h5 class="footer-title playfair-uniquifier">Navegação</h5>
                     <ul class="footer-links">
-                        <li><a href="#">Início</a></li>
-                        <li><a href="#">Categorias</a></li>
-                        <li><a href="#">Seu Perfil</a></li>
+                        <li><a href="index.php">Iní.phpa></li>
+                        <li><a href="categoriacd.php>Categorias</a></li>
                         <li><a href="#">Descrição</a></li>
-                        <li><a href="#">Sobre nós</a></li>
+                        <li><a href="carrinho-compras.php>Minhas Compras</a></li>
+                        <li><a href="sobrenos.php>Sobre nós</a></li>
                     </ul>
                 </div>
 
@@ -224,7 +238,8 @@
                             <div class="payment-icon-elo"><img src="img/elo.png" alt=""
                                     style="width: 30px; ; margin: 10px; margin-left: -1px;"></div>
                             <div class="payment-icon-maestro"><img src="img/master.png" alt=""
-                                    style="width: 30px; ; margin: 10px;"></div>
+                                    style="width: 30px; ; margin: 10px;">
+                            </div>
                         </div>
                     </div>
 
@@ -248,7 +263,7 @@
                     <h5 class="footer-title playfair-uniquifier">Contato</h5>
                     <div class="mb-3">
                     </div>
-                    <button class="btn btn-outline-light subscribe-btn">sac@maisondepoque.com.br</button>
+                    <button class="btn btn-outline-light subscribe-btn">sac@maiisondepoque.com.br</button>
 
                     <h5 class="footer-title playfair-uniquifier mt-4">Entre em contato conosco</h5>
                     <div class="mb-3">
@@ -264,13 +279,16 @@
             <div class="footer-bottom">
                 <div class="row">
                     <div class="col-12">
-                        <p>&copy; 2024 MAISON D'EPOQUE. Todos os direitos reservados.</p>
+                        <p>&copy; 2025 MAISON D'EPOQUE. Todos os direitos reservados.</p>
                     </div>
                 </div>
             </div>
         </div>
     </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+        crossorigin="anonymous"></script>
     <script src="js/script-descrição-laura.js"></script>
 </body>
 

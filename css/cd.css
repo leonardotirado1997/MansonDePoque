@@ -418,25 +418,25 @@ ul.nav-list {
 }
  
 .footer-section .form-control:focus {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: white;
-  box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
-  color: white;
+    background: rgba(255, 255, 255, 0.15);
+    border-color: white;
+    box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.25);
+    color: white;
 }
- 
+
 .footer-section .btn-outline-light {
-  border-color: white;
-  color: white;
-  background: transparent;
-  border-radius: 5px;
-  font-weight: 500;
-  transition: all 0.3s ease;
+    border-color: white;
+    color: white;
+    background: transparent;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
 }
- 
+
 .footer-section .btn-outline-light:hover {
-  background: transparent;
-  color: var(--primary-color);
-  transform: translateY(-2px);
+    background: white;
+    color: #74482b;
+    transform: translateY(-2px);
 }
  
 .footer-bottom {

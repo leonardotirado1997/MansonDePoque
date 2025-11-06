@@ -1,16 +1,3 @@
-<?php
-session_start();
-if (!isset($_SESSION['id'])) {
-  header("Location: login.php");
-  exit();
-}
-require_once 'conexao.php'; // MOVER para depois da verificação de sessão
-
-// TESTE: Verificar se a conexão está funcionando
-if ($conexao->connect_error) {
-  die("Erro de conexão: " . $conexao->connect_error);
-}
-?>
 
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -40,7 +27,7 @@ if ($conexao->connect_error) {
   </div>
   <nav class="nav-bar">
     <ul class="nav-list">
-      <li><a href="index.html">Início</a></li>
+      <li><a href="index.php">Início</a></li>
       <li><a href="#">Produtos</a></li>
       <li class="dropdown">
         <button class="dropbtn">Categorias</button>

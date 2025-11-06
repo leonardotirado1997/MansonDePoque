@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maison D'epoque</title>
-  <link rel="stylesheet" href="css/outros.css">
+  <link rel="stylesheet" href="css/dvd.css">
   <!-- BOOTSTRAP 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
@@ -15,38 +15,39 @@
     crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;700;900&display=swap" rel="stylesheet">
-  <script src="script.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,300..900;1,5..1200,300..…"
+    rel="stylesheet">
 </head>
 
 <body>
-    <div class="logo">
-        <h1 class="marca-name">Maison D'Epoque</h1>
-    </div>
-    <nav class="nav-bar">
-        <ul class="nav-list">
-            <li><a href="pagina-inicial.html">Início</a></li>
-            <li class="dropdown">
-                <button class="dropbtn">Categorias</button>
-                <div class="dropdown-content">
-                    <a href="categoriacd.html">CD's</a>
-                    <a href="categoriasdisco.html">Discos</a>
-                    <a href="categoriasdvd.html">DVD's</a>
-                    <a href="categoriaboneca.html">Bonecas</a>
-                    <a href="categoriaoutros.html">Outros</a>
-                </div>
-            </li>
-            <li class="dropdown">
-                <button class="dropbtn">Seu Perfil</button>
-                <div class="dropdown-content">
-                    <a href="#">Perfil</a>
-                    <a href="carrinho-compras.html">Minhas compras</a>
-                    <a href="index.php">Sair</a>
-                </div>
-            </li>
-            <li><a href="sobrenos.html">Sobre nós</a></li>
-        </ul>
-    </nav>
+  <div class="logo">
+    <h1 class="marca-name">Maison D'Epoque</h1>
+  </div>
+  <nav class="nav-bar">
+    <ul class="nav-list">
+      <li><a href="index.php">Início</a></li>
+      <li class="dropdown">
+        <button class="dropbtn">Categorias</button>
+        <div class="dropdown-content">
+          <a href="categoriacd.php">CD's</a>
+          <a href="categoriasdisco.php">Discos</a>
+          <a href="categoriasdvd.php">DVD's</a>
+          <a href="categoriaboneca.php">Bonecas</a>
+          <a href="categoriaoutros.php">Outros</a>
+        </div>
+      </li>
+      <li class="dropdown">
+        <button class="dropbtn">Seu Perfil</button>
+        <div class="dropdown-content">
+          <a href="#">Perfil</a>
+          <a href="carrinho-compras.php">Minhas compras</a>
+          <a href="index.php">Sair</a>
+        </div>
+      </li>
+      <li><a href="sobrenos.php">Sobre nós</a></li>
+    </ul>
+  </nav>
+
 
   <div class="search-container">
     <form class="d-flex" role="search">
@@ -55,305 +56,294 @@
     </form>
   </div>
   <div class="produtos">
-    <p>Outros</p>
+    <p>DVDs</p>
   </div>
   <div class="categorias">
     <div class="card" style="width: 18rem;">
-      <img src="img/abajur.jpg" class="card-img-top" alt="...">
+      <img src="img\dvdaladim.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title">Abajur vintage</h5>
-        <p class="card-text">Abajur vintage com cúpula em tecido e base em vidro rosé e ferro. Funciona, com leves
-          desgastes.
+        <h5 class="card-title">DVD Alladin </h5>
+        <p class="card-text">Clássico encantador da Disney cheio de magia e músicas inesquecíveis.
+        </p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$39,90</li>
 
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdcoraline.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Coraline</h5>
+        <p class="card-text">Animação cativante sobre coragem e mundos paralelos misteriosos.
+        </p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$237,55</li>
+        <li class="list-group-item">R$34,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdcoringa.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Coringa </h5>
+        <p class="card-text">Impactante e intenso, um retrato sombrio da origem de um dos maiores vilões.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$44,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img/dvdcrepusculo.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Crepúsculo </h5>
+        <p class="card-text">Romance entre vampiro e humana em uma história envolvente e sobrenatural.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$39,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="categorias">
+    <div class="card" style="width: 18rem;">
+      <img src="img/dvddamaevagabundo.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD A dama e vagabundo</h5>
+        <p class="card-text">Encantadora história de amor entre cães de mundos diferentes. Pura ternura!</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$29,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdharrypotter.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Harry Potter</h5>
+        <p class="card-text">Magia, amizade e coragem no clássico universo de Hogwarts e feitiços.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$49,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img/dvdjurassicwirld.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Jurassic World</h5>
+        <p class="card-text">Aventura épica com dinossauros incríveis e muita ação em cada cena.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$39,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdmeangirls.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Mean girls</h5>
+        <p class="card-text">Comédia icônica sobre amizade, popularidade e autoconhecimento juvenil.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$34,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="categorias">
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdmonsterhigh.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Monster high 13wishes</h5>
+        <p class="card-text">As monstrinhas vivem desejos, moda e magia neste divertido filme animado.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$29,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdnarnia.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Narnia</h5>
+        <p class="card-text">Fantasia inesquecível com heróis, criaturas mágicas e batalhas épicas.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$92</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdtitanic.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Titanic</h5>
+        <p class="card-text">História de amor e tragédia a bordo do navio mais famoso do mundo.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$44,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdwinx.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Winx</h5>
+        <p class="card-text">As fadas vivem aventuras mágicas cheias de amizade, poder e brilho.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$29,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="categorias">
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdvelozes.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Velozes e furiosos 2</h5>
+        <p class="card-text">Ação eletrizante nas ruas, carros tunados e muita adrenalina do início ao fim!</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$39,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdsherek2.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD Shrek 2</h5>
+        <p class="card-text">O ogro mais amado volta em uma aventura hilária com Fiona e amigos. Imperdível!</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$34,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdbarbia.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">Barbie</h5>
+        <p class="card-text">Barbie vive amizade, música e magia em um reino cheio de brilho e encanto.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$29,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+    <div class="card" style="width: 18rem;">
+      <img src="img\dvdmagicodeoz.jpg" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">DVD O Mágico de Oz</h5>
+        <p class="card-text">Amigos e um caminho de magia e coragem rumo à Cidade das Esmeraldas.</p>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">R$39,90</li>
+      </ul>
+      <div class="card-body d-flex align-items-center">
+        <button class="btn btn-primary">Ver produto</button>
+        <a href="#" class="btn btn-outline-secondary">
+          <i class="fas fa-shopping-cart"></i>
+        </a>
+      </div>
+    </div>
+  </div>
 
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/binoculo.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Binóculo ópera</h5>
-        <p class="card-text">Binóculo antigo de ópera, Coated Lens Japan. Usado, com marcas do tempo. 11x3cm.
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+    crossorigin="anonymous"></script>
 
-        </p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$250,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/cameradigital.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Câmera digital filmadora</h5>
-        <p class="card-text">Antiga filmadora digital Sony 3CCD, com marcas do tempo. Não funciona. Medidas: 35x11x15cm.
-        </p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$310,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/Rádio Karaoke Jr.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title"> Rádio Karaoke Jr</h5>
-        <p class="card-text">Rádio cassete Motoradio Karaoke Jr. anos 90, raro, AM/FM bivolt. Falta microfone e alça.
-          15x27cm6.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$125,32</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="categorias">
-    <div class="card" style="width: 18rem;">
-      <img src="img/Máquina fotográfica.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Máquina fotográfica</h5>
-        <p class="card-text">Câmera Minolta Disc-5 de 1983, japonesa e rara. Bateria vitalícia, não testada, sem
-          garantia.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$195,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/Cantil whisky.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Cantil whisky</h5>
-        <p class="card-text">03 cantis porta-whisky usados, com marcas do tempo. Couro e inox, tamanhos variados,
-          12x9cm.
-        </p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$50,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/celular.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Celular Motorola</h5>
-        <p class="card-text">Celular Motorola PT-550, primeiro vendido no Brasil nos anos 90. Raro “tijolão”, não
-          funciona, colecionável.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$150,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/cineprojet6or.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Cine projetor P 400</h5>
-        <p class="card-text">Raro projetor Canon P400 (1968), com caixa e manual. Funcionando, peça rara! Medidas:
-          34x22x25cm.
-        </p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$750,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="categorias">
-    <div class="card" style="width: 18rem;">
-      <img src="img/maquina de costura.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Máquina costura</h5>
-        <p class="card-text">Máquina de costura Vigorelli antiga, com ferrugem e desgastes. Não funciona, ideal para
-          decoração vintage.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$182,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/ferro de passar.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Ferro de passar</h5>
-        <p class="card-text">Antigo ferro de passar a brasa com cabo de madeira. Peça rústica e decorativa, cheia de história.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$249,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/Gaita de boca.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Gaita de boca</h5>
-        <p class="card-text">Gaita de boca antiga Blues Band Hohner, internacional. Usada, com marcas do tempo.
-          10x3x3cm.
-        </p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$130,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/telefone.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Telefone vintage preto</h5>
-        <p class="card-text">Telefone antigo de disco preto, clássico dos anos 50. Peça decorativa rara e charmosa para colecionar.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R245,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-  </div>
-  <div class="categorias">
-    <div class="card" style="width: 18rem;">
-      <img src="img/radio.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Rádio vintage</h5>
-        <p class="card-text">Rádio CD player portátil Daewoo prateado e rosa, estilo retrô dos anos 2000. Lindo para colecionar.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$213,00
-        </li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/cata migalha.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Cata migalha</h5>
-        <p class="card-text">Antiga cata-migalha em cobre com cabo de madeira. Peça charmosa, com marcas do tempo, decorativa.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$180,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/porta joias.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Porta jóias Português</h5>
-        <p class="card-text">Antigo porta-joias português em alabastro com pintura floral dos anos 40. Raro, delicado e decorativo.
-        </p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$186,22</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-    <div class="card" style="width: 18rem;">
-      <img src="img/castiçal.jpg" class="card-img-top" alt="...">
-      <div class="card-body">
-        <h5 class="card-title">Castiçal vidro azul</h5>
-        <p class="card-text">Antigo castiçal Eberle anos 80, prata, folhas, suporte de vela em vidro azul cobalto, usado.</p>
-      </div>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$80,00</li>
-      </ul>
-   <div class="card-body d-flex align-items-center">
-        <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
-      </div>
-    </div>
-  </div>
- 
-<footer class="footer-custom">
+  <footer class="footer-custom">
     <div class="container">
       <div class="row">
         <div class="col-md-3 footer-section">
           <h5 class="footer-title playfair-uniquifier">Navegação</h5>
           <ul class="footer-links">
-            <li><a href="pagina-inicial.html">Início</a></li>
-            <li><a href="categoriacd.html">Categorias</a></li>
+          <li><a href="index.php">Início</a></li>
+            <li><a href="categoriacd.php">Categorias</a></li>
             <li><a href="#">Descrição</a></li>
-            <li><a href="#">Carrinho de Compras</a></li>
-            <li><a href="sobrenos.html">Sobre nós</a></li>
+            <li><a href="carrinho-compras.php">Minhas Compras</a></li>
+            <li><a href="sobrenos.php">Sobre nós</a></li>
           </ul>
         </div>
- 
+
         <div class="col-md-3 footer-section">
           <h5 class="footer-title playfair-uniquifier">Saiba mais sobre nós</h5>
           <h6 class="mt-3">Formas de pagamento</h6>
@@ -365,14 +355,14 @@
               </div>
             </div>
           </div>
- 
+
           <h6 class="mt-3">Meios de envio</h6>
           <div class="d-flex flex-wrap">
             <div class="shipping-icon-dhl"><img src="img/dhl.png" style="width: 60px; margin: -1px; margin-top: -10px;"
                 alt=""></div>
           </div>
         </div>
- 
+
         <div class="col-md-3 footer-section">
           <h5 class="footer-title playfair-uniquifier">Dúvidas</h5>
           <ul class="footer-links">
@@ -381,13 +371,13 @@
             <li><a href="#">Trocas e devoluções</a></li>
           </ul>
         </div>
- 
+
         <div class="col-md-3 footer-section">
           <h5 class="footer-title playfair-uniquifier">Contato</h5>
           <div class="mb-3">
           </div>
           <button class="btn btn-outline-light subscribe-btn">sac@maiisondepoque.com.br</button>
- 
+
           <h5 class="footer-title playfair-uniquifier mt-4">Entre em contato conosco</h5>
           <div class="mb-3">
             <input type="text" class="form-control mb-2 contact-name" placeholder="Nome">
@@ -397,7 +387,7 @@
           <button class="btn btn-outline-light send-contact">Enviar</button>
         </div>
       </div>
- 
+
       <!-- Footer Bottom -->
       <div class="footer-bottom">
         <div class="row">
@@ -408,11 +398,11 @@
       </div>
     </div>
   </footer>
- 
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
     crossorigin="anonymous"></script>
-    <script src="js/script.js"></script>
+  <script src="js/script.js"></script>
 </body>
 
 </html>

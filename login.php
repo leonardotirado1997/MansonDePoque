@@ -25,10 +25,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         $_SESSION['usuario_id'] = $usuario['id'];
                         $_SESSION['usuario_nome'] = $usuario['nome'];
                         $_SESSION['logado'] = true;
-
                         $_SESSION['message'] = 'Login realizado com sucesso!';
                         $_SESSION['message_type'] = 'success';
-                        header("Location:pagina-inicial.html"); // Redirecionar para página principal
+                        header("Location: index.php"); // Redirecionar para página principal
                         exit();
                     } else {
                         throw new Exception("Senha incorreta.");
@@ -107,7 +106,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <button type="submit" class="btn btn-primary">Entrar</button>
             </div>
             <div class="col-12" id="link-cadastro">
-                <a href="index.php">Não possui uma conta? Cadastre-se </b></a>
+                <a href="cadastro.php">Não possui uma conta? Cadastre-se </b></a>
             </div>
         </form>
     </div>

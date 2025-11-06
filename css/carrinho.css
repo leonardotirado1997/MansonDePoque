@@ -534,7 +534,7 @@ ul.nav-list {
 
 .footer-section .btn-outline-light:hover {
     background: white;
-    color: var(--primary-color);
+    color: #74482b;
     transform: translateY(-2px);
 }
 
