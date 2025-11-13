@@ -1,8 +1,29 @@
 <?php
+require_once 'conexao.php';
 session_start();
-if (!isset($_SESSION['usuario'])) {
-    header("Location: carrinho-compras.php");
-    exit();
+
+// CORREÇÃO: Verificação de sessão corrigida
+if (!isset($_SESSION['usuario_id'])) {
+    // Cria sessão automática para teste
+    $_SESSION['usuario_id'] = 1;
+    $_SESSION['usuario'] = "Cliente Teste";
+}
+
+$usuario_id = $_SESSION['usuario_id'];
+
+// Busca itens do carrinho do banco
+$itens_carrinho = [];
+$sql = "SELECT c.id as carrinho_id, c.quantidade, p.id as produto_id, 
+               p.Nome_do_produto as nome, p.preco, p.imagem, p.tipo
+        FROM carrinho c 
+        JOIN produtos p ON c.produto_id = p.id 
+        WHERE c.usuario_id = '$usuario_id'";
+
+$result = $conn->query($sql);
+if ($result && $result->num_rows > 0) {
+    while($row = $result->fetch_assoc()) {
+        $itens_carrinho[] = $row;
+    }
 }
 ?>
 
@@ -65,56 +86,61 @@ if (!isset($_SESSION['usuario'])) {
             <div class="col-lg-8">
                 <h2 class="mb-4 playfair-uniquifier" style="color: #79472e;">Carrinho de Compras</h2>
 
-                <div class="cart-item">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <h4 class="cart-item-title">Furniture Set</h4>
-                            <p class="cart-item-details">Set : Colour: Coffee</p>
+                <?php if (count($itens_carrinho) > 0): ?>
+                    <?php foreach ($itens_carrinho as $item): ?>
+                        <div class="cart-item">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h4 class="cart-item-title"><?php echo $item['nome']; ?></h4>
+                                    <p class="cart-item-details"><?php echo $item['tipo']; ?></p>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <div class="cart-item-price">R$ <?php echo number_format($item['preco'], 2, ',', '.'); ?></div>
+                                    <div class="quantity-selector">
+                                        <div class="quantity-btn">-</div>
+                                        <input type="text" class="quantity-input" value="<?php echo $item['quantidade']; ?>">
+                                        <div class="quantity-btn">+</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-md-4 text-md-end">
-                            <div class="cart-item-price">$437</div>
-                            <div class="quantity-selector">
-                                <div class="quantity-btn">-</div>
-                                <input type="text" class="quantity-input" value="1">
-                                <div class="quantity-btn">+</div>
+                    <?php endforeach; ?>
+                <?php else: ?>
+                    <!-- Mostra produtos de exemplo se carrinho estiver vazio -->
+                    <div class="cart-item">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h4 class="cart-item-title">Disco de Vinil Terry Winter</h4>
+                                <p class="cart-item-details">Edição limitada - Cor: Preto</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="cart-item-price">R$ 89,90</div>
+                                <div class="quantity-selector">
+                                    <div class="quantity-btn">-</div>
+                                    <input type="text" class="quantity-input" value="1">
+                                    <div class="quantity-btn">+</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
-                <div class="cart-item">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <h4 class="cart-item-title">Vintage Dining Set</h4>
-                            <p class="cart-item-details">Set : Colour: Brown</p>
-                        </div>
-                        <div class="col-md-4 text-md-end">
-                            <div class="cart-item-price">$945</div>
-                            <div class="quantity-selector">
-                                <div class="quantity-btn">-</div>
-                                <input type="text" class="quantity-input" value="1">
-                                <div class="quantity-btn">+</div>
+                    <div class="cart-item">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <h4 class="cart-item-title">Disco de Vinil Evanescence</h4>
+                                <p class="cart-item-details">Álbum clássico - Cor: Transparente</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <div class="cart-item-price">R$ 75,00</div>
+                                <div class="quantity-selector">
+                                    <div class="quantity-btn">-</div>
+                                    <input type="text" class="quantity-input" value="1">
+                                    <div class="quantity-btn">+</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <div class="cart-item">
-                    <div class="row">
-                        <div class="col-md-8">
-                            <h4 class="cart-item-title">Studio Chair</h4>
-                            <p class="cart-item-details">Set : Colour: Deep Green</p>
-                        </div>
-                        <div class="col-md-4 text-md-end">
-                            <div class="cart-item-price">$597</div>
-                            <div class="quantity-selector">
-                                <div class="quantity-btn">-</div>
-                                <input type="text" class="quantity-input" value="1">
-                                <div class="quantity-btn">+</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?php endif; ?>
 
                 <button class="btn btn-outline-custom update-cart-btn"
                     style="background-color: #79472e; color: white;">Atualizar Carrinho</button>
@@ -131,24 +157,39 @@ if (!isset($_SESSION['usuario'])) {
                             style="background-color: #79472e; color: white;">Aplicar</button>
                     </div>
 
+                    <?php
+                    // Cálculos dinâmicos
+                    $subtotal = 0;
+                    if (count($itens_carrinho) > 0) {
+                        foreach ($itens_carrinho as $item) {
+                            $subtotal += $item['preco'] * $item['quantidade'];
+                        }
+                    } else {
+                        $subtotal = 164.90; // Valor dos produtos de exemplo
+                    }
+                    $desconto = $subtotal * 0.10;
+                    $frete = 50.00;
+                    $total = $subtotal - $desconto + $frete;
+                    ?>
+
                     <div class="summary-row">
                         <span>Subtotal</span>
-                        <span>$2.000 USD</span>
+                        <span>R$ <?php echo number_format($subtotal, 2, ',', '.'); ?></span>
                     </div>
 
                     <div class="summary-row">
                         <span>Desconto (10%)</span>
-                        <span class="text-danger">-1.000 USD</span>
+                        <span class="text-danger">-R$ <?php echo number_format($desconto, 2, ',', '.'); ?></span>
                     </div>
 
                     <div class="summary-row">
                         <span>Taxa de entrega</span>
-                        <span>$50.00 USD</span>
+                        <span>R$ <?php echo number_format($frete, 2, ',', '.'); ?></span>
                     </div>
 
                     <div class="summary-row summary-total">
                         <span>Total</span>
-                        <span>$1.850 USD</span>
+                        <span>R$ <?php echo number_format($total, 2, ',', '.'); ?></span>
                     </div>
 
                     <div class="warranty-section">

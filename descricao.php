@@ -1,16 +1,8 @@
 <?php
-$servername = "localhost:3306";
-$username = "root";
-$password = "root";
-$dbname = "maison_depoque";
-// Criar conexão
-$conn = new mysqli($servername, $username, $password, $dbname);
-// Verificar conexão
-if ($conn->connect_error) {
-    die("Falha na conexão: " . $conn->connect_error);
-}
-$conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $conn
+require_once 'conexao.php';
+session_start();
 ?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -35,15 +27,15 @@ $conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $con
     </div>
     <nav class="nav-bar">
         <ul class="nav-list">
-            <li><a href="index.php">Iní.phpa></li>
+            <li><a href="index.php">Início</a></li>
             <li class="dropdown">
                 <button class="dropbtn">Categorias</button>
                 <div class="dropdown-content">
-                    <a href="categoriacd.php>CD's</a>
-                    <a href="categoriasdisco.php>Discos</a>
-                    <a href="categoriasdvd.php>DVD's</a>
-                    <a href="categoriaboneca.php>Bonecas</a>
-                    <a href="categoriaoutros.php>Outros</a>
+                    <a href="categoriacd.php">CD's</a>
+                    <a href="categoriasdisco.php">Discos</a>
+                    <a href="categoriasdvd.php">DVD's</a>
+                    <a href="categoriaboneca.php">Bonecas</a>
+                    <a href="categoriaoutros.php">Outros</a>
                 </div>
             </li>
             <li class="dropdown">
@@ -54,7 +46,7 @@ $conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $con
                     <a href="index.php">Sair</a>
                 </div>
             </li>
-            <li><a href="sobrenos.php>Sobre nós</a></li>
+            <li><a href="sobrenos.php">Sobre nós</a></li>
         </ul>
     </nav>
 
@@ -105,13 +97,12 @@ $conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $con
 
                 <p>Este produto faz parte de nossa coleção vintage especial, cuidadosamente selecionada para verdadeiros
                     apreciadores de música.</p>
-                <!-- CRIAR BANCO PARA CARRINHO AQUI  -->
-                <button class="add-to-cart-btn" href="carrinho-compras.php>
+                
+                <a href="carrinho-compras.php" class="add-to-cart-btn">
                     <i class="fas fa-shopping-cart"></i> Adicionar ao Carrinho
-                </button>
+                </a>
             </div>
         </div>
-        <!-- CRIAR BANCO AQUI PARA CARRINHO -->
 
         <!-- Reviews Section -->
         <div class="reviews-section">
@@ -206,8 +197,7 @@ $conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $con
                         <img src="img/img-categ-disco16.jpg" alt="Disco Blues">
                     </div>
                     <div class="related-product-info">
-                        <div class="related-product-title playfair-uniquifier">Disco de vinil AC<img
-                                src="https://i.imgur.com/uezWJ0k.gif">DC</div>
+                        <div class="related-product-title playfair-uniquifier">Disco de vinil AC/DC</div>
                         <div class="related-product-price">R$ 78,00</div>
                     </div>
                 </div>
@@ -222,11 +212,11 @@ $conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $con
                 <div class="col-md-3 footer-section">
                     <h5 class="footer-title playfair-uniquifier">Navegação</h5>
                     <ul class="footer-links">
-                        <li><a href="index.php">Iní.phpa></li>
-                        <li><a href="categoriacd.php>Categorias</a></li>
+                        <li><a href="index.php">Início</a></li>
+                        <li><a href="categoriacd.php">Categorias</a></li>
                         <li><a href="#">Descrição</a></li>
-                        <li><a href="carrinho-compras.php>Minhas Compras</a></li>
-                        <li><a href="sobrenos.php>Sobre nós</a></li>
+                        <li><a href="carrinho-compras.php">Minhas Compras</a></li>
+                        <li><a href="sobrenos.php">Sobre nós</a></li>
                     </ul>
                 </div>
 
@@ -236,9 +226,9 @@ $conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $con
                     <div class="payment-methods">
                         <div class="d-flex flex-wrap">
                             <div class="payment-icon-elo"><img src="img/elo.png" alt=""
-                                    style="width: 30px; ; margin: 10px; margin-left: -1px;"></div>
+                                    style="width: 30px; margin: 10px; margin-left: -1px;"></div>
                             <div class="payment-icon-maestro"><img src="img/master.png" alt=""
-                                    style="width: 30px; ; margin: 10px;">
+                                    style="width: 30px; margin: 10px;">
                             </div>
                         </div>
                     </div>

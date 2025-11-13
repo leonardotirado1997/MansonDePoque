@@ -84,284 +84,340 @@ session_start();
       <div class="card-body">
         <h5 class="card-title">Disco Terry Winter</h5>
         <p class="card-text">Disco terry Winter com a capa inclusa, guarde um pedaço do passado com você.</p>
-
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$237,55</li>
-
       </ul>
       <div class="card-body d-flex align-items-center">
         <a href="descricao.php" class="btn btn-primary">Ver produto</a>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="1">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/binoculo.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Binóculo ópera</h5>
-        <p class="card-text">Binóculo antigo de ópera, Coated Lens Japan. Usado, com marcas do tempo. 11x3cm.
-
-        </p>
+        <p class="card-text">Binóculo antigo de ópera, Coated Lens Japan. Usado, com marcas do tempo. 11x3cm.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$250,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="2">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/cameradigital.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Câmera digital filmadora</h5>
-        <p class="card-text">Antiga filmadora digital Sony 3CCD, com marcas do tempo. Não funciona. Medidas: 35x11x15cm.
-        </p>
+        <p class="card-text">Antiga filmadora digital Sony 3CCD, com marcas do tempo. Não funciona. Medidas: 35x11x15cm.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$310,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="3">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/Rádio Karaoke Jr.jpg" class="card-img-top" alt="...">
       <div class="card-body">
-        <h5 class="card-title"> Rádio Karaoke Jr</h5>
-        <p class="card-text">Rádio cassete Motoradio Karaoke Jr. anos 90, raro, AM/FM bivolt. Falta microfone e alça.
-          15x27cm6.</p>
+        <h5 class="card-title">Rádio Karaoke Jr</h5>
+        <p class="card-text">Rádio cassete Motoradio Karaoke Jr. anos 90, raro, AM/FM bivolt. Falta microfone e alça. 15x27cm.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$125,32</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="4">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
   </div>
+
   <div class="categorias">
     <div class="card" style="width: 18rem;">
       <img src="img/Máquina fotográfica.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Máquina fotográfica</h5>
-        <p class="card-text">Câmera Minolta Disc-5 de 1983, japonesa e rara. Bateria vitalícia, não testada, sem
-          garantia.</p>
+        <p class="card-text">Câmera Minolta Disc-5 de 1983, japonesa e rara. Bateria vitalícia, não testada, sem garantia.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$195,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="5">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/Cantil whisky.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Cantil whisky</h5>
-        <p class="card-text">03 cantis porta-whisky usados, com marcas do tempo. Couro e inox, tamanhos variados,
-          12x9cm.
-        </p>
+        <p class="card-text">03 cantis porta-whisky usados, com marcas do tempo. Couro e inox, tamanhos variados, 12x9cm.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$50,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="6">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/celular.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Celular Motorola</h5>
-        <p class="card-text">Celular Motorola PT-550, primeiro vendido no Brasil nos anos 90. Raro “tijolão”, não
-          funciona, colecionável.</p>
+        <p class="card-text">Celular Motorola PT-550, primeiro vendido no Brasil nos anos 90. Raro "tijolão", não funciona, colecionável.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$150,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="7">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/cineprojet6or.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Cine projetor P 400</h5>
-        <p class="card-text">Raro projetor Canon P400 (1968), com caixa e manual. Funcionando, peça rara! Medidas:
-          34x22x25cm.
-        </p>
+        <p class="card-text">Raro projetor Canon P400 (1968), com caixa e manual. Funcionando, peça rara! Medidas: 34x22x25cm.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$750,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="8">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
   </div>
+
   <div class="categorias">
     <div class="card" style="width: 18rem;">
       <img src="img/maquina de costura.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Máquina costura</h5>
-        <p class="card-text">Máquina de costura Vigorelli antiga, com ferrugem e desgastes. Não funciona, ideal para
-          decoração vintage.</p>
+        <p class="card-text">Máquina de costura Vigorelli antiga, com ferrugem e desgastes. Não funciona, ideal para decoração vintage.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$182,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="9">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/ferro de passar.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Ferro de passar</h5>
-        <p class="card-text">Antigo ferro de passar a brasa com cabo de madeira. Peça rústica e decorativa, cheia de
-          história.</p>
+        <p class="card-text">Antigo ferro de passar a brasa com cabo de madeira. Peça rústica e decorativa, cheia de história.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$249,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="10">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/Gaita de boca.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Gaita de boca</h5>
-        <p class="card-text">Gaita de boca antiga Blues Band Hohner, internacional. Usada, com marcas do tempo.
-          10x3x3cm.
-        </p>
+        <p class="card-text">Gaita de boca antiga Blues Band Hohner, internacional. Usada, com marcas do tempo. 10x3x3cm.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$130,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="11">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/telefone.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Telefone vintage preto</h5>
-        <p class="card-text">Telefone antigo de disco preto, clássico dos anos 50. Peça decorativa rara e charmosa para
-          colecionar.</p>
+        <p class="card-text">Telefone antigo de disco preto, clássico dos anos 50. Peça decorativa rara e charmosa para colecionar.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R245,00</li>
+        <li class="list-group-item">R$245,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="12">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
   </div>
+
   <div class="categorias">
     <div class="card" style="width: 18rem;">
       <img src="img/radio.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Rádio vintage</h5>
-        <p class="card-text">Rádio CD player portátil Daewoo prateado e rosa, estilo retrô dos anos 2000. Lindo para
-          colecionar.</p>
+        <p class="card-text">Rádio CD player portátil Daewoo prateado e rosa, estilo retrô dos anos 2000. Lindo para colecionar.</p>
       </div>
       <ul class="list-group list-group-flush">
-        <li class="list-group-item">R$213,00
-        </li>
+        <li class="list-group-item">R$213,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="13">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/cata migalha.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Cata migalha</h5>
-        <p class="card-text">Antiga cata-migalha em cobre com cabo de madeira. Peça charmosa, com marcas do tempo,
-          decorativa.</p>
+        <p class="card-text">Antiga cata-migalha em cobre com cabo de madeira. Peça charmosa, com marcas do tempo, decorativa.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$180,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="14">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/porta joias.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Porta jóias Português</h5>
-        <p class="card-text">Antigo porta-joias português em alabastro com pintura floral dos anos 40. Raro, delicado e
-          decorativo.
-        </p>
+        <p class="card-text">Antigo porta-joias português em alabastro com pintura floral dos anos 40. Raro, delicado e decorativo.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$186,22</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="15">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
+
     <div class="card" style="width: 18rem;">
       <img src="img/castiçal.jpg" class="card-img-top" alt="...">
       <div class="card-body">
         <h5 class="card-title">Castiçal vidro azul</h5>
-        <p class="card-text">Antigo castiçal Eberle anos 80, prata, folhas, suporte de vela em vidro azul cobalto,
-          usado.</p>
+        <p class="card-text">Antigo castiçal Eberle anos 80, prata, folhas, suporte de vela em vidro azul cobalto, usado.</p>
       </div>
       <ul class="list-group list-group-flush">
         <li class="list-group-item">R$80,00</li>
       </ul>
       <div class="card-body d-flex align-items-center">
         <button class="btn btn-primary">Ver produto</button>
-        <a href="#" class="btn btn-outline-secondary">
-          <i class="fas fa-shopping-cart"></i>
-        </a>
+        <form method="POST" action="adicionar_carrinho.php" style="display: inline;">
+          <input type="hidden" name="produto_id" value="16">
+          <input type="hidden" name="quantidade" value="1">
+          <button type="submit" class="btn btn-outline-secondary">
+            <i class="fas fa-shopping-cart"></i>
+          </button>
+        </form>
       </div>
     </div>
   </div>

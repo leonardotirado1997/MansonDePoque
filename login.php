@@ -9,7 +9,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($email && $senha) {
         try {
-            $sql = "SELECT id, nome, senha FROM usuarios WHERE email = ?";
+            // MODIFICADO: Adicionado tipo_usuario na query
+            $sql = "SELECT id, nome, senha, tipo_usuario FROM usuarios WHERE email = ?";
             $stmt = $conn->prepare($sql);
 
             if ($stmt) {
@@ -21,13 +22,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     $usuario = $result->fetch_assoc();
 
                     if (password_verify($senha, $usuario['senha'])) {
-                        // Login bem-sucedido
+                        // Login bem-sucedido - MODIFICADO
                         $_SESSION['usuario_id'] = $usuario['id'];
                         $_SESSION['usuario_nome'] = $usuario['nome'];
+                        $_SESSION['tipo_usuario'] = $usuario['tipo_usuario']; // NOVA LINHA
                         $_SESSION['logado'] = true;
                         $_SESSION['message'] = 'Login realizado com sucesso!';
                         $_SESSION['message_type'] = 'success';
-                        header("Location: index.php"); // Redirecionar para página principal
+                        
+                        // REDIRECIONAMENTO INTELIGENTE - MODIFICADO
+                        if ($_SESSION['tipo_usuario'] == 'admin') {
+                            header("Location: adicionar-produto.php");
+                        } else {
+                            header("Location: index.php");
+                        }
                         exit();
                     } else {
                         throw new Exception("Senha incorreta.");

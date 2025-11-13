@@ -1,31 +1,46 @@
-<?php 
+<?php
 session_start();
 
-if (!isset($_SESSION['id'])) {
-    header("Location: login.php");
+// VERIFICAÇÃO DE ADMIN - CORRIGIDA
+if (!isset($_SESSION['tipo_usuario']) || $_SESSION['tipo_usuario'] != 'admin') {
+    header("Location: index.php");
     exit();
 }
+
 require_once 'conexao.php';
 
 try {
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $id = intval($_POST['id']);
-        $codigo = trim($_POST['Nome_do-produto']);
+        $Nome_do_produto = trim($_POST['Nome_do_produto']); // CORREÇÃO: nome correto
         $tipo = trim($_POST['tipo']);
-        $preco = filter_var($_POST['preco'], FILTER_VALIDATE_FLOAT);
-        if ($id && $Nome_do_produto && $tipo && $preco !== false) {
-            $sql = "UPDATE produtos SET Nome_do_produto=?, tipo=?, preco=? WHERE id=?";
-            $stmt = $conexao->prepare($sql);
+        $preco = floatval($_POST['preco']); // CORREÇÃO: floatval em vez de filter_var
+        
+        // CORREÇÃO: Validação com variáveis corretas
+        if ($id && $Nome_do_produto && $tipo && $preco >= 0) {
+            
+            // CORREÇÃO: Verificar se foi enviada nova imagem
+            if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] == 0) {
+                $imagem = file_get_contents($_FILES['imagem']['tmp_name']);
+                $sql = "UPDATE produtos SET imagem=?, Nome_do_produto=?, tipo=?, preco=? WHERE id=?";
+                $stmt = $conexao->prepare($sql);
+                $stmt->bind_param("sssdi", $imagem, $Nome_do_produto, $tipo, $preco, $id);
+                $stmt->send_long_data(0, $imagem); // Para blob
+            } else {
+                // Sem nova imagem, atualizar só os dados
+                $sql = "UPDATE produtos SET Nome_do_produto=?, tipo=?, preco=? WHERE id=?";
+                $stmt = $conexao->prepare($sql);
+                $stmt->bind_param("ssdi", $Nome_do_produto, $tipo, $preco, $id);
+            }
+            
             if ($stmt) {
-                $stmt->bind_param("ssssi", $Nome_do_produto, $tipo, $marca, $preco,$id);
                 if ($stmt->execute()) {
-                    $_SESSION['message'] = 'Produto atualizado com sucesso!';
-                    $_SESSION['message_type'] = 'primary';
-                    header("Location: adicionar-produtos.php");
+                    // CORREÇÃO: Redirecionar para escolha-admin.php
+                    $_SESSION['escolha_message'] = 'Produto editado com sucesso! ✏️';
+                    $_SESSION['escolha_produto_id'] = $id;
+                    header("Location: escolha-admin.php");
                     exit();
                 } else {
-                    $_SESSION['message'] = 'Erro ao atualizar produto.';
-                    $_SESSION['message_type'] = 'danger';
                     throw new Exception("Erro ao executar a query: " . $stmt->error);
                 }
                 $stmt->close();
@@ -36,12 +51,12 @@ try {
             throw new Exception("Todos os campos são obrigatórios e válidos.");
         }
     } else {
-        throw new Exception("Invalid request method.");
+        throw new Exception("Método de requisição inválido.");
     }
 } catch (Exception $e) {
-    $_SESSION['message'] = 'Error: ' . $e->getMessage();
+    $_SESSION['message'] = 'Erro: ' . $e->getMessage();
     $_SESSION['message_type'] = 'danger';
-    header('Location: adicionar-produtos.php');
+    header('Location: adicionar-produto.php'); // CORREÇÃO: nome do arquivo
     exit();
 } finally {
     $conexao->close();
