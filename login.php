@@ -9,8 +9,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($email && $senha) {
         try {
-            // MODIFICADO: Adicionado tipo_usuario na query
-            $sql = "SELECT id, nome, senha, tipo_usuario FROM usuarios WHERE email = ?";
+            // Verificar se a coluna tipo_usuario existe
+            $checkColumn = $conn->query("SHOW COLUMNS FROM usuarios LIKE 'tipo_usuario'");
+            $hasTipoUsuario = ($checkColumn && $checkColumn->num_rows > 0);
+            
+            // MODIFICADO: Adicionado tipo_usuario na query (se existir)
+            if ($hasTipoUsuario) {
+                $sql = "SELECT id, nome, senha, tipo_usuario FROM usuarios WHERE email = ?";
+            } else {
+                $sql = "SELECT id, nome, senha FROM usuarios WHERE email = ?";
+            }
             $stmt = $conn->prepare($sql);
 
             if ($stmt) {
@@ -25,15 +33,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         // Login bem-sucedido - MODIFICADO
                         $_SESSION['usuario_id'] = $usuario['id'];
                         $_SESSION['usuario_nome'] = $usuario['nome'];
-                        $_SESSION['tipo_usuario'] = $usuario['tipo_usuario']; // NOVA LINHA
+                        // Se tipo_usuario não existir, definir como 'cliente' por padrão
+                        $_SESSION['tipo_usuario'] = isset($usuario['tipo_usuario']) ? $usuario['tipo_usuario'] : 'cliente';
                         $_SESSION['logado'] = true;
-                        $_SESSION['message'] = 'Login realizado com sucesso!';
-                        $_SESSION['message_type'] = 'success';
                         
                         // REDIRECIONAMENTO INTELIGENTE - MODIFICADO
+                        // Mensagem de sucesso só será exibida após redirecionamento
                         if ($_SESSION['tipo_usuario'] == 'admin') {
+                            $_SESSION['message'] = 'Login realizado com sucesso!';
+                            $_SESSION['message_type'] = 'success';
                             header("Location: adicionar-produto.php");
                         } else {
+                            $_SESSION['message'] = 'Login realizado com sucesso!';
+                            $_SESSION['message_type'] = 'success';
                             header("Location: index.php");
                         }
                         exit();

@@ -16,12 +16,21 @@ try {
 
             $hashed_password = password_hash($senha, PASSWORD_DEFAULT);
 
-            // CORREÇÃO: Incluir o campo 'nome' no INSERT
-            $sql = "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)";
-            $stmt = $conn->prepare($sql); // CORREÇÃO: era $conexao, mas é $conn
+            // Verificar se a coluna tipo_usuario existe
+            $checkColumn = $conn->query("SHOW COLUMNS FROM usuarios LIKE 'tipo_usuario'");
+            $hasTipoUsuario = ($checkColumn && $checkColumn->num_rows > 0);
+            
+            // CORREÇÃO: Incluir o campo 'nome' no INSERT e tipo_usuario se existir
+            if ($hasTipoUsuario) {
+                $sql = "INSERT INTO usuarios (nome, email, senha, tipo_usuario) VALUES (?, ?, ?, 'cliente')";
+            } else {
+                $sql = "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)";
+            }
+            $stmt = $conn->prepare($sql);
 
             if ($stmt) {
-                $stmt->bind_param("sss", $nome, $email, $hashed_password); // CORREÇÃO: 3 parâmetros
+                $stmt->bind_param("sss", $nome, $email, $hashed_password);
+                
                 if ($stmt->execute()) {
                     $_SESSION['message'] = 'Cadastro realizado com sucesso!';
                     $_SESSION['message_type'] = 'success';

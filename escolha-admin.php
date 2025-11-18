@@ -39,7 +39,7 @@ $produto_id = $_SESSION['escolha_produto_id'] ?? null;
 <body style="background: linear-gradient(135deg, #79472e, #5a341f); min-height: 100vh;">
     
     <div class="escolha-container">
-        <h3 class="mb-4">✅ <?php echo $mensagem; ?></h3>
+        <h3 class="mb-4"><?php echo $mensagem; ?></h3>
         <p class="mb-4">Onde deseja ir agora?</p>
         
         <div class="d-flex flex-column align-items-center">

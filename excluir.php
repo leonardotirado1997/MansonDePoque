@@ -21,7 +21,7 @@ try {
             $stmt->bind_param("i", $id);
             if ($stmt->execute()) {
                 // CORREÇÃO: Redirecionar para escolha-admin.php
-                $_SESSION['escolha_message'] = 'Produto excluído com sucesso! 🗑️';
+                $_SESSION['escolha_message'] = 'Produto excluído com sucesso!';
                 header("Location: escolha-admin.php");
                 exit();
             } else {

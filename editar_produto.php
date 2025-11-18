@@ -1,18 +1,18 @@
-<!--ja editado-->
 <?php
 session_start();
-if (!isset($_SESSION['id'])) {
+
+// VERIFICAÇÃO DE ADMIN - CORRIGIDA
+if (!isset($_SESSION['tipo_usuario']) || $_SESSION['tipo_usuario'] != 'admin') {
     header("Location: login.php");
     exit();
 }
 
 require_once 'conexao.php';
-$id = isset($_GET['id']) ? $_GET['id'] : null;
+$id = isset($_GET['id']) ? intval($_GET['id']) : null;
 if (!$id) {
-    echo "ID do produto não fornecido.";
     $_SESSION['message'] = 'ID do produto não fornecido.';
     $_SESSION['message_type'] = 'danger';
-    header('Location: paginainicial.php');
+    header('Location: adicionar-produto.php');
     exit();
 }
 try {
@@ -30,12 +30,12 @@ try {
             exit();
         }
         $stmt->close();
-    } else {
-        $_SESSION['message'] = 'Error preparing statement: ';
-        $_SESSION['message_type'] = 'danger';
-        header('Location: paginainicial.php');
-        exit();
-    }
+        } else {
+            $_SESSION['message'] = 'Erro ao preparar statement: ' . $conexao->error;
+            $_SESSION['message_type'] = 'danger';
+            header('Location: adicionar-produto.php');
+            exit();
+        }
 } catch (Exception $e) {
     echo "Erro: " . $e->getMessage();
     exit();
@@ -68,33 +68,12 @@ try {
     <div class="logo">
         <h1 class="marca-name">Maison D'Epoque</h1>
     </div>
-    <nav class="nav-bar">
-        <ul class="nav-list">
-            <li><a href="index.php">Início</a></li>
-            <li class="dropdown">
-                <button class="dropbtn">Categorias</button>
-                <div class="dropdown-content">
-                    <a href="categoriacd.php">CD's</a>
-                    <a href="categoriasdisco.php">Discos</a>
-                    <a href="categoriasdvd.php">DVD's</a>
-                    <a href="categoriaroupa.php">Roupas</a>
-                    <a href="categoriaoutros.php">Outros</a>
-                </div>
-            </li>
-            <li class="dropdown">
-                <button class="dropbtn">Seu Perfil</button>
-                <div class="dropdown-content">
-                    <a href="#">Perfil</a>
-                    <a href="carrinho-compras.php">Minhas compras</a>
-                    <a href="index.php">Sair</a>
-                </div>
-            </li>
-            <li><a href="sobrenos.php">Sobre nós</a></li>
-        </ul>
-    </nav>
-        <div class="card-form container mt-5 p-4 shadow-sm rounded">
+    <?php include 'navbar.php'; ?>
+    
+    <div class="container mt-5">
+        <div class="card-form p-4 shadow-sm rounded">
             <h2>Editar Produto</h2>
-            <form class="row g-3" action="update.php" method="POST" enctype="multipart/form-data">
+            <form action="atualizar.php" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="id" value="<?php echo $id; ?>">
                 <div class="row mb-3">
                     <label class="col-sm-3 col-form-label">Imagem atual</label>
@@ -110,25 +89,34 @@ try {
                     </div>
                 </div>
 
-                <div class="col-md-2 mb-3">
-                    <label for="codigo" class="form-label">Nome do produto</label>
-                    <input type="text" class="form-control" id="Nome_do_Produto" name="Nome_do_produto" value="<?php echo $produto['Nome_do_produto']; ?>" required>
-                </div>
-
-                <div class="col-md-3 mb-3">
-                    <label for="tipo" class="form-label">Tipo</label>
-                    <input type="text" class="form-control" id="tipo" name="tipo" value="<?php echo $produto['tipo']; ?>" required>
-                </div>
-                <div class="col-md-2 mb-3">
-                    <label for="preco" class="form-label">Preço</label>
-                    <div class="input-group">
-                        <span class="input-group-text">R$</span>
-                        <input type="number" step="0.01" class="form-control" id="preco" name="preco" value="<?php echo $produto['preco']; ?>" required>
+                <div class="row mb-3">
+                    <label for="Nome_do_produto" class="col-sm-3 col-form-label">Nome do produto</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control" id="Nome_do_produto" name="Nome_do_produto" value="<?php echo htmlspecialchars($produto['Nome_do_produto']); ?>" required>
                     </div>
                 </div>
-                <div class="col-12 mt-4 button-group">
-                    <button id="salvar" type="submit" class="btn btn-primary">Salvar Alterações</button>
-                    <a id="cancelar" href="paginainicial.php" class="btn btn-primary">Cancelar</a>
+
+                <div class="row mb-3">
+                    <label for="tipo" class="col-sm-3 col-form-label">Tipo do Produto</label>
+                    <div class="col-sm-9">
+                        <input type="text" class="form-control" id="tipo" name="tipo" value="<?php echo htmlspecialchars($produto['tipo']); ?>" required>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <label for="preco" class="col-sm-3 col-form-label">Preço</label>
+                    <div class="col-sm-9">
+                        <div class="input-group">
+                            <span class="input-group-text">R$</span>
+                            <input type="number" step="0.01" class="form-control" id="preco" name="preco" value="<?php echo $produto['preco']; ?>" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-4">
+                    <div class="col-sm-9 offset-sm-3">
+                        <button id="salvar" type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        <a id="cancelar" href="adicionar-produto.php" class="btn btn-secondary">Cancelar</a>
+                    </div>
                 </div>
             </form>
         </div>

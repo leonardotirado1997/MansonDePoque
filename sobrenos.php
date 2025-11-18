@@ -23,30 +23,10 @@
     <div class="logo">
         <h1 class="marca-name">Maison D'Epoque</h1>
     </div>
-    <nav class="nav-bar">
-        <ul class="nav-list">
-            <li><a href="index.php">Início</a></li>
-            <li class="dropdown">
-                <button class="dropbtn">Categorias</button>
-                <div class="dropdown-content">
-                    <a href="categoriacd.php">CD's</a>
-                    <a href="categoriasdisco.php">Discos</a>
-                    <a href="categoriasdvd.php">DVD's</a>
-                    <a href="categoriaboneca.php">Bonecas</a>
-                    <a href="categoriaoutros.php">Outros</a>
-                </div>
-            </li>
-            <li class="dropdown">
-                <button class="dropbtn">Seu Perfil</button>
-                <div class="dropdown-content">
-                    <a href="#">Perfil</a>
-                    <a href="carrinho-compras.php">Minhas compras</a>
-                    <a href="index.php">Sair</a>
-                </div>
-            </li>
-            <li><a href="sobrenos.php">Sobre nós</a></li>
-        </ul>
-    </nav>
+    <?php 
+    session_start();
+    include 'navbar.php'; 
+    ?>
 
     <main class="container my-5">
         <section class="about-us-section p-4 p-md-5 rounded-3 text-center">

@@ -19,24 +19,35 @@ try {
         // CORREÇÃO: Validação com variáveis corretas
         if ($id && $Nome_do_produto && $tipo && $preco >= 0) {
             
+            // Definir collation antes da atualização para evitar erro
+            $conexao->query("SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci'");
+            
             // CORREÇÃO: Verificar se foi enviada nova imagem
             if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] == 0) {
                 $imagem = file_get_contents($_FILES['imagem']['tmp_name']);
                 $sql = "UPDATE produtos SET imagem=?, Nome_do_produto=?, tipo=?, preco=? WHERE id=?";
                 $stmt = $conexao->prepare($sql);
-                $stmt->bind_param("sssdi", $imagem, $Nome_do_produto, $tipo, $preco, $id);
+                if (!$stmt) {
+                    throw new Exception("Erro ao preparar statement: " . $conexao->error);
+                }
+                // Usar 'b' para BLOB (binary) no primeiro parâmetro
+                $null = null;
+                $stmt->bind_param("bssdi", $null, $Nome_do_produto, $tipo, $preco, $id);
                 $stmt->send_long_data(0, $imagem); // Para blob
             } else {
                 // Sem nova imagem, atualizar só os dados
                 $sql = "UPDATE produtos SET Nome_do_produto=?, tipo=?, preco=? WHERE id=?";
                 $stmt = $conexao->prepare($sql);
+                if (!$stmt) {
+                    throw new Exception("Erro ao preparar statement: " . $conexao->error);
+                }
                 $stmt->bind_param("ssdi", $Nome_do_produto, $tipo, $preco, $id);
             }
             
             if ($stmt) {
                 if ($stmt->execute()) {
                     // CORREÇÃO: Redirecionar para escolha-admin.php
-                    $_SESSION['escolha_message'] = 'Produto editado com sucesso! ✏️';
+                    $_SESSION['escolha_message'] = 'Produto editado com sucesso!';
                     $_SESSION['escolha_produto_id'] = $id;
                     header("Location: escolha-admin.php");
                     exit();

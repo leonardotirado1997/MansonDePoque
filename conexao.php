@@ -12,4 +12,9 @@ if ($conn->connect_error) {
     die("Falha na conexão: " . $conn->connect_error);
 }
 
-$conn->set_charset("utf8"); // CORREÇÃO: era $conexao, mas a variável é $conn
+// Definir charset e collation para evitar erros de conversão
+$conn->set_charset("utf8mb4");
+$conn->query("SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci'");
+
+// Alias para compatibilidade com arquivos que usam $conexao
+$conexao = $conn;

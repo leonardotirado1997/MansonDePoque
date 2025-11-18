@@ -1,13 +1,13 @@
 <?php
 session_start();
 
+
 // VERIFICAÇÃO DE ADMIN - ADICIONAR NO INÍCIO
 if (!isset($_SESSION['tipo_usuario']) || $_SESSION['tipo_usuario'] != 'admin') {
-    header("Location: index.php");
-    exit;
+  header("Location: index.php");
+  exit;
 }
-
-include_once 'conexao.php';
+require_once 'conexao.php';
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -35,32 +35,8 @@ include_once 'conexao.php';
   <div class="logo">
     <h1 class="marca-name">Maison D'Epoque - Painel Admin</h1>
   </div>
-  <nav class="nav-bar">
-    <ul class="nav-list">
-      <li><a href="index.php">Início</a></li>
-      <li><a href="adicionar-produto.php">Produtos</a></li>
-      <li class="dropdown">
-        <button class="dropbtn">Categorias</button>
-        <div class="dropdown-content">
-          <a href="categoriacd.php">CD's</a>
-          <a href="categoriasdisco.php">Discos</a>
-          <a href="categoriasdvd.php">DVD's</a>
-          <a href="categoriaboneca.php">Bonecas</a>
-          <a href="categoriaoutros.php">Outros</a>
-        </div>
-      </li>
-      <li class="dropdown">
-        <button class="dropbtn"><?php echo $_SESSION['usuario_nome']; ?></button>
-        <div class="dropdown-content">
-          <a href="#">Perfil</a>
-          <a href="carrinho-compras.php">Carrinho</a>
-          <a href="logout.php">Sair</a>
-        </div>
-      </li>
-      <li><a href="sobrenos.php">Sobre nós</a></li>
-    </ul>
-  </nav>
-  
+  <?php include 'navbar.php'; ?>
+
   <?php if (isset($_SESSION['message'])): ?>
     <div class="alert alert-<?= $_SESSION['message_type']; ?> alert-dismissible fade show" role="alert">
       <?= $_SESSION['message'] ?>
@@ -71,6 +47,13 @@ include_once 'conexao.php';
   <?php endif; ?>
 
   <div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3>Painel Administrativo</h3>
+      <a href="criar_admin.php" class="btn btn-outline-primary">
+        <i class="fas fa-user-shield"></i> Gerenciar Admins
+      </a>
+    </div>
+    
     <div class="card-form p-4 shadow-sm rounded">
       <h3 class="mb-4">Adicionar Produto</h3>
       <form action="salvar_produto.php" method="POST" enctype="multipart/form-data">
@@ -113,7 +96,9 @@ include_once 'conexao.php';
         </div>
         <div class="row mt-4">
           <div class="col-sm-9 offset-sm-3">
-            <button type="submit" class="btn btn-primary">Adicionar Produto</button>
+            <a href="salvar_produto.php">
+              <button type="submit" class="btn btn-primary">Adicionar Produto</button>
+            </a>
           </div>
         </div>
       </form>
@@ -129,9 +114,9 @@ include_once 'conexao.php';
     if ($tableCheck->num_rows == 0) {
       echo "<div class='alert alert-warning'>Nenhum produto disponível.</div>";
     } else {
-      $query = "SELECT id, imagem, Nome_do_produto, tipo, preco FROM produtos";
+      $query = "SELECT id, imagem, Nome_do_produto, tipo, preco,  created_at FROM produtos";
       $result = $conexao->query($query);
-      
+
       if ($result) {
         if ($result->num_rows > 0) {
           echo "<div class='alert alert-info'>Produtos encontrados: " . $result->num_rows . "</div>";
@@ -157,7 +142,7 @@ include_once 'conexao.php';
                     <a href="editar_produto.php?id=<?= $row['id']; ?>" class="btn btn-secondary">
                       <i class="fas fa-edit"></i>
                     </a>
-                    <a href="excluir_produto.php?id=<?= $row['id']; ?>" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir este produto?')">
+                    <a href="excluir.php?id=<?= $row['id']; ?>" class="btn btn-danger" onclick="return confirm('Tem certeza que deseja excluir este produto?')">
                       <i class="fas fa-trash-alt"></i>
                     </a>
                   </td>
@@ -200,4 +185,5 @@ include_once 'conexao.php';
     integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
     crossorigin="anonymous"></script>
 </body>
+
 </html>
